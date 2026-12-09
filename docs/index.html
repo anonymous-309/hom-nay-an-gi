@@ -80,12 +80,13 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
     <button class="mode" data-mode="idea" role="radio">Quay ý tưởng</button>
   </div>
   <section class="filters" id="ideaFilters" aria-label="Bộ lọc ý tưởng" hidden>
-    <label>Ẩm thực<select id="iVung"><option value="">Món ăn (Việt + quốc tế)</option><option value="vn">Việt Nam</option><option value="qt">Quốc tế</option><option value="trangmieng">Tráng miệng</option><option value="uong">Đồ uống</option></select></label>
+    <label>Gọi gì<select id="iMega"><option value="auto">Theo giờ</option><option value="an">Đồ ăn</option><option value="xe">Ăn xế, ăn vặt</option><option value="uong">Đồ uống</option></select></label>
+    <label id="lVung">Ẩm thực<select id="iVung"><option value="">Việt + quốc tế</option><option value="vn">Việt Nam</option><option value="qt">Quốc tế</option></select></label>
     <label id="lLoai">Loại<select id="iLoai"></select></label>
   </section>
   <section class="filters" id="quanFilters" aria-label="Bộ lọc">
     <label id="lList">Danh sách quán<select id="fList"></select></label>
-    <label>Nhóm<select id="fKind"><option value="an">Món ăn</option><option value="uong">Đồ uống</option><option value="trangmieng">Tráng miệng</option><option value="">Tất cả</option></select></label>
+    <label>Nhóm<select id="fKind"><option value="auto">Theo giờ</option><option value="an">Đồ ăn</option><option value="xe">Ăn xế, ăn vặt</option><option value="uong">Đồ uống</option><option value="">Tất cả</option></select></label>
     <label id="lWard">Phường<select id="fWard"><option value="">Tất cả</option></select></label>
     <label id="lCat">Món<select id="fCat"><option value="">Món gì cũng được</option></select></label>
     <label>Điểm tối thiểu<select id="fRate"><option value="0">Bất kỳ</option><option value="4">4.0+</option><option value="4.5">4.5+</option><option value="4.8">4.8+</option></select></label>
@@ -144,23 +145,40 @@ function openState(r){
   return false;
 }
 function filtered(){
-  const K=$('fKind').value,W=$('fWard').value,C=$('fCat').value,R=+$('fRate').value,V=+$('fVotes').value,O=$('fOpen').checked;
-  return all.filter(r=>(!K||(r.k||'an')===K)&&(!W||r.w===W)&&(mode==='mon'||!C||(r.t||[]).includes(C))&&(!R||(r.r||0)>=R)&&(!V||(r.v||0)>=V)&&(!O||openState(r)!==false));
+  const K=kindSel(),W=$('fWard').value,C=$('fCat').value,R=+$('fRate').value,V=+$('fVotes').value,O=$('fOpen').checked;
+  return all.filter(r=>(!K||kindOf(r)===K)&&(!W||r.w===W)&&(mode==='mon'||!C||(r.t||[]).includes(C))&&(!R||(r.r||0)>=R)&&(!V||(r.v||0)>=V)&&(!O||openState(r)!==false));
 }
 
 const cv=$('wheel');
 // các lát của vòng quay: quán (chế độ quán) hoặc nhóm món (chế độ món)
-const LOAI={vn:['Cơm - xôi','Phở','Bún','Miến','Mì - hủ tiếu','Bánh canh','Cháo','Bánh mì','Bánh cuốn - bánh xèo','Lẩu - nướng - hải sản','Ăn vặt','Chay'],qt:['Nhật','Hàn','Trung Quốc','Thái','Âu - Mỹ','Healthy']};
+const SLOT_NAME={s:'ăn sáng',t:'ăn trưa',x:'ăn xế',c:'ăn tối',k:'ăn khuya'};
+function slot(){const h=new Date().getHours();return h>=5&&h<10?'s':h>=10&&h<14?'t':h>=14&&h<17?'x':h>=17&&h<22?'c':'k'}
+// nhóm lớn của quán: đồ ăn / ăn xế / đồ uống
+function kindOf(r){if(r.k==='uong')return 'uong';if(r.k==='trangmieng'||(r.t||[])[0]==='Ăn vặt')return 'xe';return 'an'}
+function kindSel(){const v=$('fKind').value;return v==='auto'?(slot()==='x'?'xe':'an'):v}
+function megaSel(){const v=$('iMega').value;return v==='auto'?(slot()==='x'?'xe':'an'):v}
+const LOAI={xe:['Ăn vặt','Chè - tráng miệng'],vn:['Cơm - xôi','Phở','Bún','Miến','Mì - hủ tiếu','Bánh canh','Cháo','Bánh mì','Bánh cuốn - bánh xèo','Lẩu - nướng - hải sản','Ăn vặt','Chay'],qt:['Nhật','Hàn','Trung Quốc','Thái','Âu - Mỹ','Healthy']};
+function ideaBase(){
+  const m=megaSel(),v=$('iVung').value;
+  return ideas.filter(x=>m==='xe'?(x.mega==='xe'||x.xe):x.mega===m)
+    .filter(x=>m!=='an'||!v||x.vung===v)
+    .filter(x=>!($('iMega').value==='auto'&&m==='an')||(x.bua||'').includes(slot()));
+}
 function fillLoai(){
-  const v=$('iVung').value,cur=$('iLoai').value;
-  const names=[...new Set([...(LOAI[v]||[]),...ideas.filter(x=>x.vung===v).map(x=>x.loai).filter(Boolean)])].filter(l=>ideas.some(x=>x.vung===v&&x.loai===l));
-  $('lLoai').style.display=names.length?'':'none';
-  $('iLoai').innerHTML='<option value="">Loại nào cũng được</option>'+names.map(l=>`<option value="${esc(l)}">${esc(l)} (${ideas.filter(x=>x.vung===v&&x.loai===l).length})</option>`).join('');
+  const m=megaSel(),v=$('iVung').value,cur=$('iLoai').value,base=ideaBase();
+  $('lVung').style.display=m==='an'?'':'none';
+  const order=m==='xe'?LOAI.xe:[...(LOAI.vn),...(LOAI.qt)];
+  const loaiOf=x=>m==='xe'&&x.mega!=='xe'?'Ăn vặt':x.loai;
+  const names=[...new Set([...order,...base.map(loaiOf).filter(Boolean)])].filter(l=>base.some(x=>loaiOf(x)===l));
+  $('lLoai').style.display=names.length>1?'':'none';
+  $('iLoai').innerHTML='<option value="">Loại nào cũng được</option>'+names.map(l=>`<option value="${esc(l)}">${esc(l)} (${base.filter(x=>loaiOf(x)===l).length})</option>`).join('');
   $('iLoai').value=names.includes(cur)?cur:'';
+  const o=$('iMega').options[0];o.textContent='Theo giờ ('+SLOT_NAME[slot()]+')';
+  const k=$('fKind').options[0];k.textContent='Theo giờ ('+SLOT_NAME[slot()]+')';
 }
 function ideaPool(){
-  const v=$('iVung').value,l=$('iLoai').value;
-  return ideas.filter(x=>(v?x.vung===v:['vn','qt'].includes(x.vung))&&(!l||x.loai===l));
+  const m=megaSel(),l=$('iLoai').value;
+  return ideaBase().filter(x=>!l||(m==='xe'&&x.mega!=='xe'?'Ăn vặt':x.loai)===l);
 }
 function slices(){
   if(mode==='idea'){
@@ -170,7 +188,7 @@ function slices(){
   const quans=pool.filter(r=>!excluded.has(r.id));
   if(mode==='quan')return quans.map(r=>({label:r.n.split(/ [-–] /)[0],r}));
   const count={};for(const r of quans)for(const t of r.t||[])count[t]=(count[t]||0)+1;
-  const hide=$('fKind').value==='an'?['Đồ uống','Tráng miệng']:[];
+  const hide=kindSel()==='an'?['Đồ uống','Tráng miệng','Ăn vặt']:[];
   let cats=Object.keys(count).filter(c=>!hide.includes(c));
   const spec=cats.filter(c=>!GENERIC.includes(c));if(spec.length>=2)cats=spec;
   return cats.sort((a,b)=>count[b]-count[a]).map(c=>({label:c,cat:c,n:count[c]}));
@@ -217,7 +235,7 @@ function showResult(r,dish){
   const st=openState(r),hh=todayHours(r);
   const stTxt=st===true?'Đang mở':st===false?'Đang đóng':'Chưa rõ giờ';
   const link=/^https:\/\//.test(r.u||'')?`<a class="go" href="${esc(r.u)}" target="_blank" rel="noopener">Mở trên Grab</a>`:'';
-  $('result').innerHTML=`<div class="lbl">${(r.k||'an')==='uong'?'Hôm nay uống ở':(r.k==='trangmieng'?'Tráng miệng ở':'Hôm nay ăn ở')}</div><h2>${esc(r.n)}</h2>
+  $('result').innerHTML=`<div class="lbl">${kindOf(r)==='uong'?'Uống ở':kindOf(r)==='xe'?'Ăn xế ở':'Hôm nay ăn ở'}</div><h2>${esc(r.n)}</h2>
    ${dish?`<div class="dish">${esc(dish[0])} <span class="price">${vnd(dish[1])}</span></div>`:'<div class="dish">Chưa có menu, xem trên Grab</div>'}
    <div class="meta">${r.r?esc(r.r)+'★'+(r.v?' ('+Number(r.v).toLocaleString('vi-VN')+' đánh giá)':'')+' · ':''}${esc([r.km!=null&&String(r.km).replace('.',',')+' km',r.w&&'P. '+r.w].filter(Boolean).join(' · '))}</div>
    <div class="meta">${esc(stTxt)}${hh&&hh!=='-'?' · hôm nay '+esc(hh):''}</div>
@@ -279,7 +297,7 @@ function showCat(cat){
    <div class="acts"><button class="ghost" id="pickQuan">Quay chọn quán bán ${esc(cat)}</button></div>`;
   $('pickQuan').addEventListener('click',()=>{fillCats();$('fCat').value=cat;setMode('quan');refresh();setTimeout(spin,300)});
 }
-const VUNG={vn:'Món Việt',qt:'Quốc tế',trangmieng:'Tráng miệng',uong:'Đồ uống'};
+const VUNG={vn:'Món Việt',qt:'Quốc tế'},MEGA={an:'Đồ ăn',xe:'Ăn xế',uong:'Đồ uống'};
 function showIdea(x){
   const kw=(x.kw||[x.n]).map(k=>k.toLowerCase());
   const bo=(x.bo||[]).map(k=>k.toLowerCase()),ok=r=>!bo.some(k=>r.n.toLowerCase().includes(k));
@@ -289,15 +307,16 @@ function showIdea(x){
   const maps='https://www.google.com/maps/search/'+encodeURIComponent(x.n);
   const L=$('fList').selectedOptions[0];
   $('result').innerHTML=`<div class="lbl">Hôm nay thử</div><h2>${esc(x.n)}</h2>
-   <div class="tags">${[VUNG[x.vung],x.loai].filter(Boolean).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>
+   <div class="tags">${[MEGA[x.mega],VUNG[x.vung],x.loai].filter(Boolean).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>
    ${qs.length?`<div class="meta">Quán gợi ý trong danh sách ${esc(L?L.text.replace(/ \(\d+\)$/,''):'')}:</div>
    <ul class="picks">${qs.slice(0,5).map(r=>`<li>${/^https:\/\//.test(r.u||'')?`<a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.n)}</a>`:esc(r.n)}<br><span class="s">${[r.r?r.r+'★':'',r.km!=null?String(r.km).replace('.',',')+' km':''].filter(Boolean).join(' · ')}</span></li>`).join('')}</ul>`
    :`<div class="meta">Danh sách quán hiện tại chưa có quán bán món này.</div>`}
    <div class="acts"><button class="ghost" id="againIdea">Ý tưởng khác</button>${qs.length&&all.some(r=>(r.t||[]).includes(x.nhom))?'<button class="ghost" id="quanIdea">Quay quán '+esc(x.nhom)+'</button>':''}<a class="go" href="${esc(maps)}" target="_blank" rel="noopener">Tìm trên Google Maps</a></div>`;
   $('againIdea').addEventListener('click',spin);
-  const q=$('quanIdea');if(q)q.addEventListener('click',()=>{$('fKind').value=x.vung==='uong'?'uong':x.vung==='trangmieng'?'trangmieng':'an';fillCats();$('fCat').value=x.nhom;setMode('quan');refresh();setTimeout(spin,300)});
+  const q=$('quanIdea');if(q)q.addEventListener('click',()=>{$('fKind').value=x.mega==='uong'?'uong':x.mega==='xe'?'xe':'an';fillCats();$('fCat').value=x.nhom;setMode('quan');refresh();setTimeout(spin,300)});
 }
-const saveIdea=()=>{ideaSample=null;store.set('hnag-idea2',{v:$('iVung').value,l:$('iLoai').value});draw()};
+const saveIdea=()=>{ideaSample=null;store.set('hnag-idea3',{m:$('iMega').value,v:$('iVung').value,l:$('iLoai').value});draw()};
+$('iMega').addEventListener('change',()=>{$('iLoai').value='';fillLoai();saveIdea()});
 $('iVung').addEventListener('change',()=>{fillLoai();saveIdea()});
 $('iLoai').addEventListener('change',saveIdea);
 function setMode(m){
@@ -317,12 +336,12 @@ renderHistory();
 const get=async f=>{try{const r=await fetch(f+'?v='+Date.now());return r.ok?await r.json():null}catch(e){return null}};
 let manual=null,lists=[];
 function fillCats(){
-  const K=$('fKind').value,src=all.filter(r=>!K||(r.k||'an')===K);
+  const K=kindSel(),src=all.filter(r=>!K||kindOf(r)===K);
   const n=c=>src.filter(r=>(r.t||[]).includes(c)).length;
-  const hideKind=K==='an'?['Đồ uống','Tráng miệng']:[];
+  const hideKind=K==='an'?['Đồ uống','Tráng miệng','Ăn vặt']:[];
   const cats=[...new Set(src.flatMap(r=>r.t||[]))].filter(c=>!hideKind.includes(c)).sort((a,b)=>n(b)-n(a));
   const cur=$('fCat').value||saved.c;
-  $('fCat').innerHTML='<option value="">'+(K==='uong'?'Uống gì cũng được':K==='trangmieng'?'Gì cũng được':'Món gì cũng được')+'</option>'+cats.map(c=>`<option>${esc(c)} (${n(c)})</option>`.replace('<option>','<option value="'+esc(c)+'">')).join('');
+  $('fCat').innerHTML='<option value="">'+(K==='uong'?'Uống gì cũng được':K==='xe'?'Ăn vặt gì cũng được':'Món gì cũng được')+'</option>'+cats.map(c=>`<option>${esc(c)} (${n(c)})</option>`.replace('<option>','<option value="'+esc(c)+'">')).join('');
   $('fCat').value=cats.includes(cur)?cur:'';
 }
 async function loadList(slug){
@@ -354,11 +373,11 @@ async function loadList(slug){
 (async()=>{
   const [idx,man,idt]=await Promise.all([get('data/lists.json'),get('manual.json'),get('data/ideas.json')]);
   ideas=((idt&&idt.ideas)||[]).concat((man&&man.ideas)||[]);ideaSample=null;
-  const si=store.get('hnag-idea2',{});if(si.v!=null)$('iVung').value=si.v;fillLoai();if(si.l)$('iLoai').value=si.l;
+  const si=store.get('hnag-idea3',{});if(si.m)$('iMega').value=si.m;if(si.v!=null)$('iVung').value=si.v;fillLoai();if(si.l)$('iLoai').value=si.l;
   manual=man;lists=(idx&&idx.lists)||[];
   $('fList').innerHTML=lists.map(l=>`<option value="${esc(l.slug)}">${esc(l.name)} (${l.count})</option>`).join('')||'<option value="">Chưa có danh sách</option>';
   if(saved.l&&lists.some(l=>l.slug===saved.l))$('fList').value=saved.l;
-  if(saved.k!=null)$('fKind').value=saved.k;
+  if(saved.k!=null&&[...$('fKind').options].some(o=>o.value===saved.k))$('fKind').value=saved.k;
   if(saved.r)$('fRate').value=saved.r;
   if(saved.v)$('fVotes').value=saved.v;
   if(saved.o===false)$('fOpen').checked=false;

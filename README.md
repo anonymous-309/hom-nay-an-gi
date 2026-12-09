@@ -68,7 +68,9 @@ Sửa ngay trên GitHub (bấm bút chì), Commit xong khoảng 1 phút là tran
 
 ## Ý tưởng món: `docs/data/ideas.json`
 
-Dùng cho chế độ **Quay ý tưởng** (gọi đồ về nhà). Mỗi món: `n` tên, `vung` (`vn` món Việt, `qt` quốc tế, `trangmieng`, `uong`), `loai` (món Việt: Cơm - xôi, Phở, Bún, Miến, Mì - hủ tiếu, Bánh canh, Cháo, Bánh mì, Bánh cuốn - bánh xèo, Lẩu - nướng - hải sản, Ăn vặt, Chay; quốc tế: Nhật, Hàn, Trung Quốc, Thái, Âu - Mỹ, Healthy), `nhom` (tên nhóm trong `categories.json`, để gợi ý quán), `kw` (từ khoá tìm trong tên quán), `bo` (từ khoá loại trừ). Thêm món thì thêm một dòng, hoặc thêm vào `"ideas": [...]` trong `docs/manual.json`. Loại mới tự hiện trong bộ lọc.
+Dùng cho chế độ **Quay ý tưởng** (gọi đồ về nhà). Mặc định trang **tự chọn theo giờ**: sáng (5–10h), trưa (10–14h), tối (17–22h), khuya (22–5h) thì gợi ý **đồ ăn** hợp bữa; giờ xế (14–17h) thì gợi ý **ăn xế, ăn vặt**. Chế độ quay quán cũng có lựa chọn "Theo giờ" như vậy.
+
+Mỗi món: `n` tên, `mega` (`an` đồ ăn, `xe` ăn xế/ăn vặt/chè, `uong` đồ uống), `vung` (`vn` / `qt`, cho đồ ăn), `loai` (món Việt: Cơm - xôi, Phở, Bún, Miến, Mì - hủ tiếu, Bánh canh, Cháo, Bánh mì, Bánh cuốn - bánh xèo, Lẩu - nướng - hải sản, Chay; quốc tế: Nhật, Hàn, Trung Quốc, Thái, Âu - Mỹ, Healthy; ăn xế: Ăn vặt, Chè - tráng miệng), `bua` (khung giờ hợp: s, t, c, k), `xe: true` (món ăn cũng hợp làm ăn xế), `nhom` (nhóm trong `categories.json` để gợi ý quán), `kw` (từ khoá tìm trong tên quán), `bo` (từ khoá loại trừ). Thêm món thì thêm một dòng, hoặc thêm vào `"ideas": [...]` trong `docs/manual.json`.
 
 ## Phân loại món: `categories.json`
 
