@@ -277,8 +277,9 @@ function showCat(cat){
 const BUA={s:'bữa sáng',t:'bữa trưa',c:'chiều tối',k:'ăn khuya'},KIEU={nuoc:'món nước',kho:'món khô, trộn',com:'cơm',anvat:'ăn vặt',nhom:'đi nhóm',trangmieng:'tráng miệng',uong:'đồ uống'},CAM={nong:'nóng hổi',mat:'thanh mát',no:'no lâu',nhe:'nhẹ bụng',cay:'cay'};
 function showIdea(x){
   const kw=(x.kw||[x.n]).map(k=>k.toLowerCase());
-  const byName=all.filter(r=>kw.some(k=>r.n.toLowerCase().includes(k)));
-  const byTag=all.filter(r=>!byName.includes(r)&&(r.t||[])[0]===x.nhom);
+  const bo=(x.bo||[]).map(k=>k.toLowerCase()),ok=r=>!bo.some(k=>r.n.toLowerCase().includes(k));
+  const byName=all.filter(r=>ok(r)&&kw.some(k=>r.n.toLowerCase().includes(k)));
+  const byTag=all.filter(r=>ok(r)&&!byName.includes(r)&&(r.t||[])[0]===x.nhom);
   const qs=[...byName.sort((a,b)=>(b.r||0)-(a.r||0)),...byTag.sort((a,b)=>(b.r||0)-(a.r||0))];
   const maps='https://www.google.com/maps/search/'+encodeURIComponent(x.n);
   const L=$('fList').selectedOptions[0];

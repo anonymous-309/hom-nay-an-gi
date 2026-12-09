@@ -1,5 +1,5 @@
 {
-"_ghi_chu": "Danh sách ý tưởng món cho chế độ Quay ý tưởng. bua: s=sáng, t=trưa, c=chiều/tối, k=khuya. kieu: nuoc (món nước), kho (khô/trộn), com (cơm), anvat (ăn vặt), nhom (đi nhóm: lẩu, nướng, hải sản), trangmieng, uong. cam: nong (nóng hổi), mat (thanh mát), no (no lâu), nhe (nhẹ bụng), cay. nhom = tên nhóm trong categories.json để tìm quán bán; kw = từ khoá tìm trong tên quán.",
+"_ghi_chu": "Danh sách ý tưởng món cho chế độ Quay ý tưởng. bua: s=sáng, t=trưa, c=chiều/tối, k=khuya. kieu: nuoc (món nước), kho (khô/trộn), com (cơm), anvat (ăn vặt), nhom (đi nhóm: lẩu, nướng, hải sản), trangmieng, uong. cam: nong (nóng hổi), mat (thanh mát), no (no lâu), nhe (nhẹ bụng), cay. nhom = tên nhóm trong categories.json để tìm quán bán; kw = từ khoá tìm trong tên quán. bo = từ khoá loại trừ (tên quán chứa từ này thì không gợi ý, vd Bún mắm bỏ 'mắm nêm').",
 "ideas": [
 {
 "n": "Phở bò tái nạm",
@@ -115,6 +115,9 @@
 "nhom": "Bún riêu - bún mắm",
 "kw": [
 "bún mắm"
+],
+"bo": [
+"mắm nêm"
 ]
 },
 {
