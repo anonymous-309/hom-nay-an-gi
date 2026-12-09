@@ -67,6 +67,6 @@ Sửa ngay trên GitHub (bấm bút chì), Commit xong khoảng 1 phút là tran
 
 ## Phân loại món: `categories.json`
 
-Mỗi nhóm có danh sách từ khoá, xét từ trên xuống. Nhóm cụ thể (Bún bò Huế) để trên, nhóm chung (Món bò, Cơm, Bún) để dưới. Cách chấm điểm (`trongSo`): mỗi nhóm món khớp trong **tên quán** được 3 điểm, khớp **nhãn Grab thứ 1 / 2 / 3** được 3 / 2 / 1 điểm. Nhóm cụ thể (Cơm tấm, Bò kho…) luôn xếp trên nhóm chung (Cơm, Món bò…); nhóm đứng đầu là nhóm chính của quán, và quyết định quán thuộc Món ăn, Đồ uống hay Tráng miệng.
+Mỗi nhóm có danh sách từ khoá, xét từ trên xuống. Nhóm cụ thể (Bún bò Huế) để trên, nhóm chung (Món bò, Cơm, Bún) để dưới. Cách chấm điểm (`trongSo`): mỗi nhóm món khớp trong **tên quán** được 3 điểm, khớp **nhãn Grab thứ 1 / 2 / 3** được 3 / 2 / 1 điểm. Nhóm cụ thể (Cơm tấm, Bò kho…) luôn xếp trên nhóm chung (Cơm, Món bò…); nhóm đứng đầu là nhóm chính của quán, và quyết định quán thuộc Món ăn, Đồ uống hay Tráng miệng. Nếu **tên quán và nhãn Grab số 1 cùng chỉ một nhóm** (ví dụ "Hủ Tiếu Hoa" + nhãn 1 "Hủ Tiếu") thì quán được coi là chuyên món đó: các nhóm chỉ có ở nhãn phụ (nhãn 2 "Bò Kho") bị bỏ, vì quán hay khai thêm nhãn cho dễ được tìm thấy.
 
 Danh sách `khongPhaiAnVat`: quán có món thuộc các nhóm này sẽ không bị gắn nhãn **Ăn vặt** (kể cả khi Grab ghi là ăn vặt), ví dụ `"Bò kho"`. Sửa xong chạy lại script nhập cho các danh sách để gắn nhãn lại.

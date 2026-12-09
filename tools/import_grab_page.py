@@ -102,11 +102,16 @@ def classifier():
 
     def tags_for(name, labels):
         score, in_name = {}, set(match(name))
+        in_first = set(match(labels[0])) if labels else set()
         for h in in_name: score[h] = score.get(h, 0) + w_name
         for i, lab in enumerate(labels):
             wt = w_labels[i] if i < len(w_labels) else 1
             for h in match(lab): score[h] = score.get(h, 0) + wt
         if not_snack & set(score): score.pop('Ăn vặt', None)
+        # Tên quán và nhãn Grab số 1 cùng chỉ một nhóm => quán chuyên món đó.
+        # Bỏ các nhóm chỉ xuất hiện ở nhãn phụ (nhãn 2, 3…), vì quán hay khai thêm nhãn cho dễ được tìm thấy.
+        if in_name & in_first - GENERIC:
+            score = {h: v for h, v in score.items() if h in in_name or h in in_first}
         # xếp hạng: nhóm cụ thể trước nhóm chung (Cơm, Mì, Món bò…), rồi điểm cao, rồi có trong tên quán
         key = lambda h: (h in GENERIC, -score[h], h not in in_name, order[h])
         ranked = sorted(score, key=key)
