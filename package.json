@@ -1,0 +1,12 @@
+{
+  "name": "hom-nay-an-gi",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "crawl": "node crawl.mjs",
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "playwright": "1.49.1"
+  }
+}

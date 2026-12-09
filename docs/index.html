@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hôm nay ăn gì?</title>
+<meta name="description" content="Vòng quay chọn quán và món ăn từ GrabFood: lọc theo khu vực, phường, loại món, điểm đánh giá, giờ mở cửa rồi quay.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff7f2,#1a0f0c);--ink:light-dark(#2a120c,#fbe9e2);--red:#e2402a;--red2:light-dark(#b82c1a,#ff6a52);--gold:#f5b700;--card:light-dark(#ffffff,#2a1914);--line:light-dark(#f1d6cc,#45291f);--mute:light-dark(#7a5248,#c9a49a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2{line-height:1.08;text-wrap:balance;margin:0}
+button,input,select{font:inherit}
+button{min-height:44px;border-radius:999px;border:0;cursor:pointer;padding:0 20px;font-weight:600}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px)}
+.price{white-space:nowrap;font-variant-numeric:tabular-nums}
+.status{font-size:14px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{background:var(--red);color:#fff;padding:22px 0 18px}
+.top h1{font-size:clamp(28px,5vw,44px);font-weight:800}
+.top p{margin:6px 0 0;opacity:.9;font-size:15px}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;padding:18px 0 4px}
+.filters label{display:grid;gap:4px;font-size:13px;color:var(--mute)}
+.filters select{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px;font-size:16px}
+.tog{display:flex;align-items:center;gap:8px;min-height:44px;font-size:15px;cursor:pointer;color:var(--ink)!important}
+.tog input{width:22px;height:22px;accent-color:var(--red)}
+.stage{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;padding:clamp(16px,3vw,36px) 0}
+@media(max-width:760px){.stage{grid-template-columns:minmax(0,1fr)}}
+.wheelbox{position:relative;width:min(100%,500px);aspect-ratio:1;margin:0 auto}
+.wheelbox canvas{position:absolute;inset:0;width:100%;height:100%;transition:transform 4.8s cubic-bezier(.12,.75,.12,1);filter:drop-shadow(0 14px 24px rgba(120,30,10,.25))}
+.pin{position:absolute;left:50%;top:-6px;transform:translateX(-50%);border:16px solid transparent;border-top:30px solid var(--ink);z-index:2}
+.hub{position:absolute;inset:41%;border-radius:50%;background:var(--card);border:6px solid var(--gold);display:grid;place-items:center;font-weight:800;font-size:clamp(13px,2.4vw,18px);z-index:1;color:var(--red2)}
+.empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:18%;color:var(--mute);border-radius:50%;border:3px dashed var(--line)}
+.panel{display:grid;gap:14px}
+#spin{background:var(--red);color:#fff;font-size:20px;padding:0 34px;min-height:56px;box-shadow:0 6px 0 var(--red2);justify-self:start}
+#spin:active{transform:translateY(3px);box-shadow:0 3px 0 var(--red2)}
+#spin:disabled{opacity:.55;cursor:default}
+.result{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:20px 22px;min-height:170px}
+.result .lbl{font-size:13px;color:var(--mute)}
+.result h2{font-size:clamp(22px,3.4vw,30px);margin:4px 0 6px;color:var(--red2)}
+.result .dish{font-size:20px;font-weight:600;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.result .meta{font-size:14px;color:var(--mute);margin-top:6px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tag{font-size:13px;padding:2px 10px;border-radius:999px;background:light-dark(#fde9e2,#3a221b)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.ghost{background:transparent;border:2px solid var(--line);color:var(--ink)}
+.go{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--gold);color:#2a120c;font-weight:600;text-decoration:none}
+.list{padding:8px 0 48px}
+.list h2{font-size:24px;margin-bottom:8px}
+.list input[type=search]{width:100%;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px;margin:8px 0 10px;font-size:16px}
+.rows{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.row.off{opacity:.5}
+.row input{width:20px;height:20px;accent-color:var(--red)}
+.row .n{font-weight:600}
+.row .s{font-size:13px;color:var(--mute)}
+.row .r{font-size:14px;text-align:right;white-space:nowrap}
+.hist ol{margin:0;padding-left:20px;font-size:15px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <h1>Hôm nay ăn gì?</h1>
+  <p id="sub">Đang tải danh sách quán…</p>
+</div></header>
+
+<main class="wrap">
+  <section class="filters" aria-label="Bộ lọc">
+    <label>Khu vực<select id="fArea"><option value="">Tất cả</option></select></label>
+    <label>Phường<select id="fWard"><option value="">Tất cả</option></select></label>
+    <label>Món<select id="fCat"><option value="">Món gì cũng được</option></select></label>
+    <label>Điểm tối thiểu<select id="fRate"><option value="0">Bất kỳ</option><option value="4">4.0+</option><option value="4.5">4.5+</option><option value="4.8">4.8+</option></select></label>
+    <label>Số đánh giá<select id="fVotes"><option value="0">Bất kỳ</option><option value="20">20+</option><option value="100">100+</option><option value="500">500+</option></select></label>
+    <label class="tog"><input type="checkbox" id="fOpen" checked> Chỉ quán đang mở</label>
+  </section>
+
+  <section class="stage">
+    <div class="wheelbox" id="wbox">
+      <div class="pin" aria-hidden="true"></div>
+      <canvas id="wheel" aria-label="Vòng quay các quán"></canvas>
+      <div class="hub">Quay!</div>
+      <div class="empty" id="empty">Đang tải…</div>
+    </div>
+    <div class="panel">
+      <button id="spin" disabled>Quay</button>
+      <div class="status" id="count"></div>
+      <div class="result" id="result" aria-live="polite">
+        <div class="lbl">Kết quả</div>
+        <p class="status">Chọn bộ lọc rồi bấm Quay. Vòng quay chọn quán, trang bốc giúp bạn một món.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="list">
+    <h2>Quán trong vòng quay</h2>
+    <p class="status">Bỏ chọn quán bạn không muốn quay trúng (chỉ lưu trên máy này).</p>
+    <input id="q" type="search" placeholder="Tìm quán hoặc món…">
+    <div class="rows" id="rows"></div>
+    <p class="status" id="more"></p>
+    <div class="hist"><h2>Lần quay gần đây</h2><ol id="hist"></ol></div>
+  </section>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const vnd=n=>Number(n).toLocaleString('vi-VN')+'đ';
+const COLORS=['#e2402a','#f5b700','#ff7a45','#2f8f5b','#c22d5a','#3d6fd6','#8a4bd1','#14a3a3'];
+const DAYS=['sun','mon','tue','wed','thu','fri','sat'];
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let all=[],pool=[],spinning=false,angle=0,menuCache={},extraMenus={};
+let excluded=new Set(store.get('hnag-excluded',[]));
+let history=store.get('hnag-history',[]);
+const saved=store.get('hnag-filters',{});
+
+const todayHours=r=>r.wk?(r.wk[DAYS[new Date().getDay()]]||''):(r.h||'');
+const mins=t=>{const m=/^(\d{1,2}):(\d{2})$/.exec(t.trim());return m?(+m[1])*60+(+m[2]):null};
+function openState(r){
+  const h=todayHours(r).trim();
+  if(!h||h==='-')return r.wk||r.h?false:null;
+  const now=new Date(),cur=now.getHours()*60+now.getMinutes();
+  for(const seg of h.split(/\s+/)){const[a,b]=seg.split('-');const s=mins(a||''),e=mins(b||'');if(s==null||e==null)continue;if(e>s?(cur>=s&&cur<e):(cur>=s||cur<e))return true}
+  return false;
+}
+function filtered(){
+  const A=$('fArea').value,W=$('fWard').value,C=$('fCat').value,R=+$('fRate').value,V=+$('fVotes').value,O=$('fOpen').checked;
+  return all.filter(r=>(!A||r.a===A)&&(!W||r.w===W)&&(!C||(r.t||[]).includes(C))&&(!R||(r.r||0)>=R)&&(!V||(r.v||0)>=V)&&(!O||openState(r)!==false));
+}
+
+const cv=$('wheel');
+function draw(){
+  const W=cv.clientWidth;if(!W)return;
+  const dpr=window.devicePixelRatio||1;cv.width=W*dpr;cv.height=W*dpr;
+  const c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,W);
+  const list=pool.filter(r=>!excluded.has(r.id));
+  $('empty').style.display=list.length?'none':'grid';
+  $('spin').disabled=spinning||!list.length;
+  $('count').textContent=list.length?list.length.toLocaleString('vi-VN')+' quán trong vòng quay':'';
+  if(!list.length){if(all.length)$('empty').textContent='Không có quán nào khớp bộ lọc. Thử nới bộ lọc.';return}
+  const R=W/2,step=Math.PI*2/list.length,label=list.length<=40;
+  list.forEach((r,i)=>{
+    const a0=-Math.PI/2+i*step,col=COLORS[i%COLORS.length];
+    c.beginPath();c.moveTo(R,R);c.arc(R,R,R-4,a0,a0+step);c.closePath();c.fillStyle=col;c.fill();
+    if(list.length<=200){c.strokeStyle='rgba(255,255,255,.85)';c.lineWidth=label?2:.6;c.stroke()}
+    if(!label)return;
+    c.save();c.translate(R,R);c.rotate(a0+step/2);
+    c.font='600 '+Math.max(11,Math.min(15,W/32))+'px "Be Vietnam Pro",sans-serif';
+    c.fillStyle=col==='#f5b700'?'#2a120c':'#fff';c.textAlign='right';c.textBaseline='middle';
+    let t=r.n.split(/ [-–] /)[0];const full=t;while(c.measureText(t).width>R*0.58&&t.length>4)t=t.slice(0,-2);
+    c.fillText(t===full?t:t.trim()+'…',R-16,0);c.restore();
+  });
+}
+new ResizeObserver(draw).observe($('wbox'));
+
+async function menuOf(r){
+  if(extraMenus[r.id])return extraMenus[r.id];
+  const k=String(r.s).padStart(2,'0');
+  if(!menuCache[k]){try{const res=await fetch('data/menu/'+k+'.json');menuCache[k]=res.ok?await res.json():{}}catch(e){menuCache[k]={}}}
+  return menuCache[k][r.id]||[];
+}
+async function pickDish(r,avoid){
+  const menu=await menuOf(r);const C=$('fCat').value;
+  let opts=C?menu.filter(d=>d[2]===C):[];if(!opts.length)opts=menu;
+  if(avoid&&opts.length>1)opts=opts.filter(d=>d[0]!==avoid);
+  return opts.length?opts[Math.floor(Math.random()*opts.length)]:null;
+}
+function showResult(r,dish){
+  const st=openState(r),hh=todayHours(r);
+  const stTxt=st===true?'Đang mở':st===false?'Đang đóng':'Chưa rõ giờ';
+  const link=/^https:\/\//.test(r.u||'')?`<a class="go" href="${esc(r.u)}" target="_blank" rel="noopener">Mở trên Grab</a>`:'';
+  $('result').innerHTML=`<div class="lbl">Hôm nay ăn ở</div><h2>${esc(r.n)}</h2>
+   ${dish?`<div class="dish">${esc(dish[0])} <span class="price">${vnd(dish[1])}</span></div>`:'<div class="dish">Chưa có menu, xem trên Grab</div>'}
+   <div class="meta">${r.r?esc(r.r)+'★'+(r.v?' ('+Number(r.v).toLocaleString('vi-VN')+' đánh giá)':'')+' · ':''}${esc([r.a,r.w&&'P. '+r.w].filter(Boolean).join(', '))}</div>
+   <div class="meta">${esc(stTxt)}${hh&&hh!=='-'?' · hôm nay '+esc(hh):''}</div>
+   <div class="tags">${(r.t||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>
+   <div class="acts"><button class="ghost" id="again">Đổi món khác</button>${link}</div>`;
+  $('again').addEventListener('click',async()=>{const d=await pickDish(r,dish&&dish[0]);showResult(r,d)});
+}
+function addHistory(r,dish){
+  const now=new Date();
+  history.unshift({t:now.toLocaleDateString('vi-VN')+' '+now.toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'}),name:r.n,dish:dish?dish[0]:''});
+  history=history.slice(0,10);store.set('hnag-history',history);renderHistory();
+}
+function renderHistory(){$('hist').innerHTML=history.length?history.map(h=>`<li><span class="status">${esc(h.t)}</span> · ${esc(h.name)}${h.dish?' – '+esc(h.dish):''}</li>`).join(''):'<li class="status">Chưa có lần quay nào.</li>'}
+function renderRows(){
+  const q=($('q').value||'').trim().toLowerCase();
+  const rows=pool.filter(r=>!q||(r.n+' '+r.c+' '+(r.t||[]).join(' ')).toLowerCase().includes(q));
+  $('rows').innerHTML=rows.slice(0,60).map(r=>`<label class="row${excluded.has(r.id)?' off':''}">
+    <input type="checkbox" data-id="${esc(r.id)}" ${excluded.has(r.id)?'':'checked'}>
+    <span><span class="n">${esc(r.n)}</span><br><span class="s">${esc([r.a,r.w&&'P. '+r.w,(r.t||[]).slice(0,3).join(', ')].filter(Boolean).join(' · '))}</span></span>
+    <span class="r">${r.r?esc(r.r)+'★':''}<br><span class="s">${r.v?Number(r.v).toLocaleString('vi-VN'):''}</span></span></label>`).join('');
+  $('more').textContent=rows.length>60?`Đang hiện 60/${rows.length.toLocaleString('vi-VN')} quán, gõ để tìm thêm.`:'';
+}
+function wards(){
+  const A=$('fArea').value,cur=$('fWard').value;
+  const set=[...new Set(all.filter(r=>!A||r.a===A).map(r=>r.w).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'vi'));
+  $('fWard').innerHTML='<option value="">Tất cả</option>'+set.map(w=>`<option${w===cur?' selected':''}>${esc(w)}</option>`).join('');
+}
+function refresh(){
+  pool=filtered();renderRows();draw();
+  store.set('hnag-filters',{a:$('fArea').value,w:$('fWard').value,c:$('fCat').value,r:$('fRate').value,v:$('fVotes').value,o:$('fOpen').checked});
+}
+$('fArea').addEventListener('change',()=>{wards();refresh()});
+for(const id of ['fWard','fCat','fRate','fVotes','fOpen'])$(id).addEventListener('change',refresh);
+$('q').addEventListener('input',renderRows);
+$('rows').addEventListener('change',e=>{const id=e.target.dataset.id;if(!id)return;e.target.checked?excluded.delete(id):excluded.add(id);store.set('hnag-excluded',[...excluded]);renderRows();draw()});
+
+$('spin').addEventListener('click',()=>{
+  const list=pool.filter(r=>!excluded.has(r.id));if(!list.length||spinning)return;
+  spinning=true;$('spin').disabled=true;
+  const i=Math.floor(Math.random()*list.length),step=360/list.length;
+  angle=angle-(angle%360)+360*6+(360-(i*step+step/2))+(Math.random()-.5)*step*.6;
+  cv.style.transform=`rotate(${angle}deg)`;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  setTimeout(async()=>{spinning=false;$('spin').disabled=false;const r=list[i],d=await pickDish(r);showResult(r,d);addHistory(r,d)},reduce?50:4900);
+});
+renderHistory();
+
+(async()=>{
+  const get=async f=>{try{const r=await fetch(f+'?v='+Date.now());return r.ok?await r.json():null}catch(e){return null}};
+  const [data,manual]=await Promise.all([get('data/index.json'),get('manual.json')]);
+  const map=new Map();
+  for(const r of (data&&data.restaurants)||[])map.set(r.id,r);
+  const m=manual||{};
+  for(const id of m.hide||[])map.delete(id);
+  for(const r of m.restaurants||[]){
+    if(!r||!r.id||!r.name)continue;
+    const base=map.get(r.id)||{};
+    const x={...base,id:r.id,n:r.name,c:r.cuisine??base.c??'',a:r.area??base.a??'',w:r.ward??base.w??'',r:r.rating??base.r??null,v:r.votes??base.v??null,t:r.tags??base.t??[],u:r.url??base.u??'',s:base.s??0};
+    if(r.hours){x.h=r.hours;delete x.wk}if(r.week){x.wk=r.week;delete x.h}
+    if(Array.isArray(r.dishes))extraMenus[r.id]=r.dishes.map(d=>[d.n,d.p,d.cat||'']);
+    map.set(r.id,x);
+  }
+  all=[...map.values()];
+  const cats=[...new Set([...(data&&data.categories)||[],...all.flatMap(r=>r.t||[])])].filter(c=>all.some(r=>(r.t||[]).includes(c)));
+  const areas=[...new Set(all.map(r=>r.a).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'vi',{numeric:true}));
+  $('fArea').innerHTML='<option value="">Tất cả</option>'+areas.map(a=>`<option>${esc(a)}</option>`).join('');
+  $('fCat').innerHTML='<option value="">Món gì cũng được</option>'+cats.map(c=>`<option>${esc(c)}</option>`).join('');
+  if(saved.a&&areas.includes(saved.a))$('fArea').value=saved.a;
+  wards();
+  if(saved.w)$('fWard').value=saved.w;
+  if(saved.c&&cats.includes(saved.c))$('fCat').value=saved.c;
+  if(saved.r)$('fRate').value=saved.r;
+  if(saved.v)$('fVotes').value=saved.v;
+  if(saved.o===false)$('fOpen').checked=false;
+  $('sub').textContent=all.length?`${all.length.toLocaleString('vi-VN')} quán trên GrabFood${data&&data.updated?' · cập nhật '+new Date(data.updated).toLocaleDateString('vi-VN'):''}`:'Chưa có dữ liệu';
+  if(!all.length)$('empty').textContent='Chưa có dữ liệu. Chạy workflow "Cào quán Grab" trong tab Actions trên GitHub.';
+  refresh();
+})();
+setInterval(()=>{if(!spinning)refresh()},60000);
+}
+</script>
+</body>
+</html>
