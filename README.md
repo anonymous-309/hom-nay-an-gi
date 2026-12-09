@@ -1,67 +1,70 @@
 # Hôm nay ăn gì?
 
-Nghĩ mãi không biết ăn gì thì để vòng quay chọn quán và món giúp bạn. Dữ liệu lấy từ GrabFood khu Quận 1, 2, 3, 4, 5, 8, 10 (TP.HCM).
+Nghĩ mãi không biết ăn gì thì để vòng quay chọn quán (và món, nếu có menu) giúp bạn. Dữ liệu là các danh sách quán GrabFood theo từng địa chỉ.
 
 Trang web: https://anonymous-309.github.io/hom-nay-an-gi/
 
-## Bên trong có gì
+## Thêm một danh sách quán mới
+
+Grab chặn máy chủ nước ngoài và giới hạn tốc độ gọi, nên mình **không cào tự động**. Thay vào đó:
+
+1. Mở https://food.grab.com/vn/vi/ trên máy tính, nhập địa chỉ muốn lấy.
+2. Kéo xuống cuối danh sách quán cho tới khi không tải thêm (Grab hiện tối đa khoảng 250 quán gần nhất).
+3. Bấm **Ctrl+S**, chọn kiểu **Webpage, Single File (.mhtml)**, lưu lại.
+4. Chạy:
+   ```
+   python3 tools/import_grab_page.py <file.mhtml> <ten-ngan> "<Tên danh sách>"
+   ```
+   Ví dụ: `python3 tools/import_grab_page.py grab.mhtml chanh-hung "Chánh Hưng"`
+5. Commit + push. Danh sách mới hiện trong ô **Danh sách quán** trên trang.
+
+Script sẽ: đổi loại món tiếng Anh sang tiếng Việt, bỏ quán chỉ bán nước/tráng miệng, gắn nhãn món theo `categories.json`.
+
+Trang danh sách của Grab chỉ có tên, loại món, điểm, khoảng cách. **Giờ mở cửa, số đánh giá, menu, phường** thì không có, nên quán nhập theo cách này coi như "chưa rõ giờ", và vòng quay chỉ chọn quán (món xem trên Grab). Muốn bổ sung cho quán nào thì dùng `docs/manual.json`.
+
+## Các file
 
 | File | Dùng để |
 |---|---|
-| `docs/index.html` | Trang vòng quay: lọc theo khu vực, phường, loại món, điểm, số đánh giá, giờ mở cửa |
-| `docs/manual.json` | **Admin chỉnh tay**, không bao giờ bị máy ghi đè |
-| `categories.json` | **Admin chỉnh** từ khoá phân loại món (Cơm tấm, Bún chả, Món bò…) |
-| `config.json` | Các điểm cào theo khu vực, tốc độ |
-| `tools/browser-crawl.js` | Script cào chạy trong trình duyệt |
-| `build.mjs` | Phân loại món + xuất dữ liệu gọn cho trang |
-| `data/merchants.json` | Dữ liệu thô đã cào (máy tự cập nhật, đừng sửa tay) |
-| `docs/data/` | Dữ liệu cho trang (máy tự tạo, đừng sửa tay) |
-
-## Cập nhật dữ liệu thế nào
-
-Grab chặn máy chủ nước ngoài (GitHub Actions bị trả 403), nên việc cào chạy **trong trình duyệt trên máy có IP Việt Nam**:
-
-1. Mở `https://food.grab.com/vn/vi/` trong trình duyệt.
-2. Chạy `tools/browser-crawl.js` trong tab đó (Claude làm hộ, hoặc dán vào Console), kèm `window.__CRAWL_CONFIG` = nội dung `config.json`.
-3. Script đọc danh sách quán ở từng điểm, rồi đọc chi tiết từng quán (điểm, số đánh giá, phường, giờ mở cửa từng ngày, menu), cách nhau 4 giây để không bị chặn. Tiến độ lưu trong trình duyệt (IndexedDB), tắt tab vẫn chạy tiếp được lần sau.
-4. `window.__crawlExport()` tải về `merchants.json` → chép vào `data/merchants.json` → chạy `node build.mjs` → commit + push. Trang tự cập nhật.
+| `docs/index.html` | Trang vòng quay: chọn danh sách, lọc theo loại món, điểm, giờ mở cửa |
+| `docs/data/lists.json`, `docs/data/lists/*.json` | Các danh sách quán (do script tạo) |
+| `docs/manual.json` | **Admin chỉnh tay**, không bị script ghi đè |
+| `categories.json` | **Admin chỉnh** từ khoá phân loại món |
+| `tools/import_grab_page.py` | Đọc trang Grab đã lưu thành danh sách |
 
 ## Admin chỉnh tay: `docs/manual.json`
 
-Sửa ngay trên GitHub (bấm biểu tượng bút chì), Commit xong khoảng 1 phút là trang cập nhật.
+Sửa ngay trên GitHub (bấm bút chì), Commit xong khoảng 1 phút là trang cập nhật.
 
 ```json
 {
   "hide": ["5-C4AGVBAUJU3EBE"],
   "restaurants": [
     {
-      "id": "bun-bo-co-ba",
+      "id": "5-C6X2J7NCDANWNN",
+      "name": "Cơm tấm Thức - 447A Lê Văn Lương",
+      "hours": "06:00-14:00 16:00-21:30",
+      "dishes": [
+        { "n": "Cơm tấm sườn bì chả", "p": 55000, "cat": "Cơm tấm" }
+      ]
+    },
+    {
+      "id": "quan-nha-minh",
+      "list": "chanh-hung",
       "name": "Bún bò Cô Ba",
       "cuisine": "Bún bò",
-      "area": "Quận 2",
-      "ward": "Thủ Thiêm",
-      "rating": 4.7,
-      "votes": 120,
+      "km": 0.5,
       "tags": ["Bún bò Huế"],
-      "hours": "06:00-10:00 16:00-21:00",
-      "url": "https://food.grab.com/vn/vi/restaurant/...",
-      "dishes": [
-        { "n": "Bún bò đặc biệt", "p": 65000, "cat": "Bún bò Huế" },
-        { "n": "Bún bò giò heo", "p": 55000, "cat": "Bún bò Huế" }
-      ]
+      "url": "https://food.grab.com/vn/vi/restaurant/..."
     }
   ]
 }
 ```
 
-- `hide`: id các quán muốn ẩn (id là đoạn cuối link Grab, ví dụ `5-C363RRNXTK4KRJ`).
-- `restaurants`: thêm quán mới, hoặc dùng đúng id của quán Grab để **sửa** vài trường (chỉ ghi trường muốn sửa, ví dụ đổi `tags` hay `hours`).
-- Giờ khác nhau theo ngày thì dùng `"week": {"mon": "10:00-21:00", "tue": "", ...}` thay cho `hours` (chuỗi rỗng là nghỉ).
+- `hide`: id các quán muốn ẩn (id là đoạn cuối link Grab).
+- `restaurants`: dùng đúng id của quán Grab để **bổ sung/sửa** (giờ, món, nhãn…), hoặc id mới để **thêm quán**. `list` (không bắt buộc) chỉ định danh sách; bỏ trống thì áp cho mọi danh sách.
+- Giờ khác nhau theo ngày: `"week": {"mon": "10:00-21:00", "tue": "", ...}` thay cho `hours` (chuỗi rỗng là nghỉ).
 
-## Admin chỉnh phân loại món: `categories.json`
+## Phân loại món: `categories.json`
 
-Mỗi nhóm có danh sách từ khoá. Món khớp nhóm nào **đứng trước** thì thuộc nhóm đó, nên nhóm cụ thể (Bún bò Huế) để trên, nhóm chung (Món bò, Cơm, Bún) để dưới. Sửa xong, lần chạy workflow kế tiếp sẽ phân loại lại toàn bộ (hoặc bấm chạy tay).
-
-## Thêm khu vực
-
-Thêm điểm vào `points` trong `config.json`: `{ "area": "Quận 7", "name": "Phú Mỹ Hưng", "lat": 10.729, "lng": 106.721 }`. Grab chỉ trả về quán quanh mỗi điểm khoảng vài km, nên các điểm nên cách nhau ~1,5–2 km.
+Mỗi nhóm có danh sách từ khoá, xét từ trên xuống. Nhóm cụ thể (Bún bò Huế) để trên, nhóm chung (Món bò, Cơm, Bún) để dưới. Sửa xong chạy lại script nhập cho các danh sách để gắn nhãn lại.
