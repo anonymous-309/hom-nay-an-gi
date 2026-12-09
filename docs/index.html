@@ -265,7 +265,7 @@ function wards(){
 }
 function refresh(){
   pool=filtered();renderRows();draw();
-  store.set('hnag-filters',{l:$('fList').value,k:$('fKind').value,w:$('fWard').value,c:$('fCat').value,r:$('fRate').value,v:$('fVotes').value,o:$('fOpen').checked});
+  store.set('hnag-filters',{l:$('fList').value,k2:$('fKind').value,w:$('fWard').value,c:$('fCat').value,r:$('fRate').value,v:$('fVotes').value,o:$('fOpen').checked});
 }
 $('fList').addEventListener('change',()=>loadList($('fList').value));
 $('fKind').addEventListener('change',()=>{fillCats();refresh()});
@@ -377,7 +377,7 @@ async function loadList(slug){
   manual=man;lists=(idx&&idx.lists)||[];
   $('fList').innerHTML=lists.map(l=>`<option value="${esc(l.slug)}">${esc(l.name)} (${l.count})</option>`).join('')||'<option value="">Chưa có danh sách</option>';
   if(saved.l&&lists.some(l=>l.slug===saved.l))$('fList').value=saved.l;
-  if(saved.k!=null&&[...$('fKind').options].some(o=>o.value===saved.k))$('fKind').value=saved.k;
+  if(saved.k2!=null&&[...$('fKind').options].some(o=>o.value===saved.k2))$('fKind').value=saved.k2;
   if(saved.r)$('fRate').value=saved.r;
   if(saved.v)$('fVotes').value=saved.v;
   if(saved.o===false)$('fOpen').checked=false;
