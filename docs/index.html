@@ -274,7 +274,10 @@ $('q').addEventListener('input',renderRows);
 $('rows').addEventListener('change',e=>{const id=e.target.dataset.id;if(!id)return;e.target.checked?excluded.delete(id):excluded.add(id);store.set('hnag-excluded',[...excluded]);renderRows();draw()});
 
 function spin(){
-  const list=slices();if(!list.length||spinning)return;
+  if(spinning)return;
+  // chế độ ý tưởng: đổi bộ 24 món TRƯỚC khi quay (bánh xe đứng yên lúc đổi), để lúc dừng không nhảy hình
+  if(mode==='idea'&&ideaSample&&ideaPool().length>ideaSample.length){ideaSample=null;draw()}
+  const list=slices();if(!list.length)return;
   spinning=true;$('spin').disabled=true;
   const i=Math.floor(Math.random()*list.length),step=360/list.length;
   angle=angle-(angle%360)+360*6+(360-(i*step+step/2))+(Math.random()-.5)*step*.6;
@@ -282,7 +285,7 @@ function spin(){
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   setTimeout(async()=>{
     spinning=false;$('spin').disabled=false;const x=list[i];
-    if(x.idea){showIdea(x.idea);addHistory({n:'Ý tưởng: '+x.idea.n},null);ideaSample=null;setTimeout(draw,1500)}
+    if(x.idea){showIdea(x.idea);addHistory({n:'Ý tưởng: '+x.idea.n},null)}
     else if(x.cat){showCat(x.cat);addHistory({n:'Món: '+x.cat},null)}
     else{const d=await pickDish(x.r);showResult(x.r,d);addHistory(x.r,d)}
   },reduce?50:4900);
