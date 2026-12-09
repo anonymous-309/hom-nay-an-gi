@@ -80,9 +80,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
     <button class="mode" data-mode="idea" role="radio">Quay ý tưởng</button>
   </div>
   <section class="filters" id="ideaFilters" aria-label="Bộ lọc ý tưởng" hidden>
-    <label>Bữa<select id="iBua"><option value="auto">Theo giờ hiện tại</option><option value="s">Sáng</option><option value="t">Trưa</option><option value="c">Chiều tối</option><option value="k">Ăn khuya</option><option value="">Bữa nào cũng được</option></select></label>
-    <label>Kiểu<select id="iKieu"><option value="an">Món ăn (mọi kiểu)</option><option value="nuoc">Món nước</option><option value="kho">Món khô, trộn</option><option value="com">Cơm</option><option value="anvat">Ăn vặt</option><option value="nhom">Đi nhóm: lẩu, nướng, hải sản</option><option value="trangmieng">Tráng miệng</option><option value="uong">Đồ uống</option></select></label>
-    <label>Cảm giác<select id="iCam"><option value="">Sao cũng được</option><option value="nong">Nóng hổi</option><option value="mat">Thanh mát</option><option value="no">No lâu</option><option value="nhe">Nhẹ bụng</option><option value="cay">Cay</option></select></label>
+    <label>Ẩm thực<select id="iVung"><option value="">Món ăn (Việt + quốc tế)</option><option value="vn">Việt Nam</option><option value="qt">Quốc tế</option><option value="trangmieng">Tráng miệng</option><option value="uong">Đồ uống</option></select></label>
+    <label id="lLoai">Loại<select id="iLoai"></select></label>
   </section>
   <section class="filters" id="quanFilters" aria-label="Bộ lọc">
     <label id="lList">Danh sách quán<select id="fList"></select></label>
@@ -151,11 +150,17 @@ function filtered(){
 
 const cv=$('wheel');
 // các lát của vòng quay: quán (chế độ quán) hoặc nhóm món (chế độ món)
-function autoBua(){const h=new Date().getHours();return h>=5&&h<10?'s':h<14&&h>=10?'t':h>=14&&h<21?'c':'k'}
+const LOAI={vn:['Cơm - xôi','Phở','Bún','Miến','Mì - hủ tiếu','Bánh canh','Cháo','Bánh mì','Bánh cuốn - bánh xèo','Lẩu - nướng - hải sản','Ăn vặt','Chay'],qt:['Nhật','Hàn','Trung Quốc','Thái','Âu - Mỹ','Healthy']};
+function fillLoai(){
+  const v=$('iVung').value,cur=$('iLoai').value;
+  const names=[...new Set([...(LOAI[v]||[]),...ideas.filter(x=>x.vung===v).map(x=>x.loai).filter(Boolean)])].filter(l=>ideas.some(x=>x.vung===v&&x.loai===l));
+  $('lLoai').style.display=names.length?'':'none';
+  $('iLoai').innerHTML='<option value="">Loại nào cũng được</option>'+names.map(l=>`<option value="${esc(l)}">${esc(l)} (${ideas.filter(x=>x.vung===v&&x.loai===l).length})</option>`).join('');
+  $('iLoai').value=names.includes(cur)?cur:'';
+}
 function ideaPool(){
-  let b=$('iBua').value;if(b==='auto')b=autoBua();
-  const k=$('iKieu').value,c=$('iCam').value;
-  return ideas.filter(x=>(!b||x.bua.includes(b))&&(k==='an'?!['trangmieng','uong'].includes(x.kieu):x.kieu===k)&&(!c||x.cam.includes(c)));
+  const v=$('iVung').value,l=$('iLoai').value;
+  return ideas.filter(x=>(v?x.vung===v:['vn','qt'].includes(x.vung))&&(!l||x.loai===l));
 }
 function slices(){
   if(mode==='idea'){
@@ -177,8 +182,8 @@ function draw(){
   const list=slices();
   $('empty').style.display=list.length?'none':'grid';
   $('spin').disabled=spinning||!list.length;
-  $('count').textContent=!list.length?'':mode==='idea'?(()=>{const n=ideaPool().length;return n>list.length?`${list.length} món ngẫu nhiên trong ${n} ý tưởng hợp bộ lọc`:`${n} ý tưởng trong vòng quay`})():list.length.toLocaleString('vi-VN')+(mode==='mon'?' món trong vòng quay':' quán trong vòng quay');
-  if(!list.length){if(mode==='idea')$('empty').textContent=ideas.length?'Không có món nào khớp bộ lọc. Thử chọn "Bữa nào cũng được" hoặc "Sao cũng được".':'Đang tải ý tưởng…';else if(all.length)$('empty').textContent='Không có quán nào khớp bộ lọc. Thử nới bộ lọc.';return}
+  $('count').textContent=!list.length?'':mode==='idea'?(()=>{const n=ideaPool().length;return n>list.length?`${list.length} món ngẫu nhiên trong ${n} ý tưởng`:`${n} ý tưởng trong vòng quay`})():list.length.toLocaleString('vi-VN')+(mode==='mon'?' món trong vòng quay':' quán trong vòng quay');
+  if(!list.length){if(mode==='idea')$('empty').textContent=ideas.length?'Không có món nào khớp bộ lọc. Thử chọn loại khác.':'Đang tải ý tưởng…';else if(all.length)$('empty').textContent='Không có quán nào khớp bộ lọc. Thử nới bộ lọc.';return}
   const R=W/2,step=Math.PI*2/list.length,label=list.length<=40;
   list.forEach((r,i)=>{ // r = một lát
     const a0=-Math.PI/2+i*step,col=COLORS[i%COLORS.length];
@@ -274,7 +279,7 @@ function showCat(cat){
    <div class="acts"><button class="ghost" id="pickQuan">Quay chọn quán bán ${esc(cat)}</button></div>`;
   $('pickQuan').addEventListener('click',()=>{fillCats();$('fCat').value=cat;setMode('quan');refresh();setTimeout(spin,300)});
 }
-const BUA={s:'bữa sáng',t:'bữa trưa',c:'chiều tối',k:'ăn khuya'},KIEU={nuoc:'món nước',kho:'món khô, trộn',com:'cơm',anvat:'ăn vặt',nhom:'đi nhóm',trangmieng:'tráng miệng',uong:'đồ uống'},CAM={nong:'nóng hổi',mat:'thanh mát',no:'no lâu',nhe:'nhẹ bụng',cay:'cay'};
+const VUNG={vn:'Món Việt',qt:'Quốc tế',trangmieng:'Tráng miệng',uong:'Đồ uống'};
 function showIdea(x){
   const kw=(x.kw||[x.n]).map(k=>k.toLowerCase());
   const bo=(x.bo||[]).map(k=>k.toLowerCase()),ok=r=>!bo.some(k=>r.n.toLowerCase().includes(k));
@@ -284,15 +289,17 @@ function showIdea(x){
   const maps='https://www.google.com/maps/search/'+encodeURIComponent(x.n);
   const L=$('fList').selectedOptions[0];
   $('result').innerHTML=`<div class="lbl">Hôm nay thử</div><h2>${esc(x.n)}</h2>
-   <div class="tags">${[KIEU[x.kieu],...x.cam.map(c=>CAM[c]),...x.bua.map(b=>BUA[b])].filter(Boolean).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>
+   <div class="tags">${[VUNG[x.vung],x.loai].filter(Boolean).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>
    ${qs.length?`<div class="meta">Quán gợi ý trong danh sách ${esc(L?L.text.replace(/ \(\d+\)$/,''):'')}:</div>
    <ul class="picks">${qs.slice(0,5).map(r=>`<li>${/^https:\/\//.test(r.u||'')?`<a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.n)}</a>`:esc(r.n)}<br><span class="s">${[r.r?r.r+'★':'',r.km!=null?String(r.km).replace('.',',')+' km':''].filter(Boolean).join(' · ')}</span></li>`).join('')}</ul>`
    :`<div class="meta">Danh sách quán hiện tại chưa có quán bán món này.</div>`}
    <div class="acts"><button class="ghost" id="againIdea">Ý tưởng khác</button>${qs.length&&all.some(r=>(r.t||[]).includes(x.nhom))?'<button class="ghost" id="quanIdea">Quay quán '+esc(x.nhom)+'</button>':''}<a class="go" href="${esc(maps)}" target="_blank" rel="noopener">Tìm trên Google Maps</a></div>`;
   $('againIdea').addEventListener('click',spin);
-  const q=$('quanIdea');if(q)q.addEventListener('click',()=>{$('fKind').value=x.kieu==='uong'?'uong':x.kieu==='trangmieng'?'trangmieng':'an';fillCats();$('fCat').value=x.nhom;setMode('quan');refresh();setTimeout(spin,300)});
+  const q=$('quanIdea');if(q)q.addEventListener('click',()=>{$('fKind').value=x.vung==='uong'?'uong':x.vung==='trangmieng'?'trangmieng':'an';fillCats();$('fCat').value=x.nhom;setMode('quan');refresh();setTimeout(spin,300)});
 }
-for(const id of ['iBua','iKieu','iCam'])$(id).addEventListener('change',()=>{ideaSample=null;store.set('hnag-idea',{b:$('iBua').value,k:$('iKieu').value,c:$('iCam').value});draw()});
+const saveIdea=()=>{ideaSample=null;store.set('hnag-idea2',{v:$('iVung').value,l:$('iLoai').value});draw()};
+$('iVung').addEventListener('change',()=>{fillLoai();saveIdea()});
+$('iLoai').addEventListener('change',saveIdea);
 function setMode(m){
   mode=m;store.set('hnag-mode',m);
   $('ideaFilters').hidden=m!=='idea';
@@ -347,7 +354,7 @@ async function loadList(slug){
 (async()=>{
   const [idx,man,idt]=await Promise.all([get('data/lists.json'),get('manual.json'),get('data/ideas.json')]);
   ideas=((idt&&idt.ideas)||[]).concat((man&&man.ideas)||[]);ideaSample=null;
-  const si=store.get('hnag-idea',{});if(si.b!=null)$('iBua').value=si.b;if(si.k)$('iKieu').value=si.k;if(si.c!=null)$('iCam').value=si.c;
+  const si=store.get('hnag-idea2',{});if(si.v!=null)$('iVung').value=si.v;fillLoai();if(si.l)$('iLoai').value=si.l;
   manual=man;lists=(idx&&idx.lists)||[];
   $('fList').innerHTML=lists.map(l=>`<option value="${esc(l.slug)}">${esc(l.name)} (${l.count})</option>`).join('')||'<option value="">Chưa có danh sách</option>';
   if(saved.l&&lists.some(l=>l.slug===saved.l))$('fList').value=saved.l;

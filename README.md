@@ -26,7 +26,7 @@ Trang danh sách của Grab chỉ có tên, loại món, điểm, khoảng cách
 
 | File | Dùng để |
 |---|---|
-| `docs/index.html` | Trang vòng quay, 3 chế độ: **quay chọn quán**, **quay chọn món** (rồi gợi ý quán bán món đó), **quay ý tưởng** (gợi ý một món cụ thể theo bữa, kiểu, cảm giác) |
+| `docs/index.html` | Trang vòng quay, 3 chế độ: **quay chọn quán**, **quay chọn món** (rồi gợi ý quán bán món đó), **quay ý tưởng** (gợi ý một món cụ thể, lọc món Việt / quốc tế và từng loại) |
 | `docs/data/ideas.json` | **Admin chỉnh** danh sách ~140 ý tưởng món cho chế độ Quay ý tưởng |
 | `docs/data/lists.json`, `docs/data/lists/*.json` | Các danh sách quán (do script tạo) |
 | `docs/manual.json` | **Admin chỉnh tay**, không bị script ghi đè |
@@ -68,7 +68,7 @@ Sửa ngay trên GitHub (bấm bút chì), Commit xong khoảng 1 phút là tran
 
 ## Ý tưởng món: `docs/data/ideas.json`
 
-Mỗi món: `n` tên, `bua` (s sáng, t trưa, c chiều tối, k khuya), `kieu` (nuoc, kho, com, anvat, nhom, trangmieng, uong), `cam` (nong, mat, no, nhe, cay), `nhom` (tên nhóm trong `categories.json`, để gợi ý quán), `kw` (từ khoá tìm trong tên quán). Thêm món thì thêm một dòng, hoặc thêm vào `"ideas": [...]` trong `docs/manual.json`.
+Dùng cho chế độ **Quay ý tưởng** (gọi đồ về nhà). Mỗi món: `n` tên, `vung` (`vn` món Việt, `qt` quốc tế, `trangmieng`, `uong`), `loai` (món Việt: Cơm - xôi, Phở, Bún, Miến, Mì - hủ tiếu, Bánh canh, Cháo, Bánh mì, Bánh cuốn - bánh xèo, Lẩu - nướng - hải sản, Ăn vặt, Chay; quốc tế: Nhật, Hàn, Trung Quốc, Thái, Âu - Mỹ, Healthy), `nhom` (tên nhóm trong `categories.json`, để gợi ý quán), `kw` (từ khoá tìm trong tên quán), `bo` (từ khoá loại trừ). Thêm món thì thêm một dòng, hoặc thêm vào `"ideas": [...]` trong `docs/manual.json`. Loại mới tự hiện trong bộ lọc.
 
 ## Phân loại món: `categories.json`
 
