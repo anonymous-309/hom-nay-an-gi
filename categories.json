@@ -133,6 +133,19 @@
       ]
     },
     {
+      "name": "Cơm văn phòng",
+      "keywords": [
+        "cơm văn phòng",
+        "cơm nhà",
+        "cơm trưa",
+        "cơm quê",
+        "cơm bình dân",
+        "cơm phần",
+        "cơm niêu",
+        "món cơm"
+      ]
+    },
+    {
       "name": "Cơm gà",
       "keywords": [
         "cơm gà"
@@ -147,7 +160,13 @@
         "cánh gà",
         "fried chicken",
         "chicken wings",
-        "gà xốt"
+        "gà xốt",
+        "kfc",
+        "jollibee",
+        "lotteria",
+        "texas chicken",
+        "popeyes",
+        "mcdonald"
       ]
     },
     {
@@ -189,7 +208,10 @@
         "donburi",
         "karaage",
         "takoyaki",
-        "soba"
+        "soba",
+        "món nhật",
+        "nhật bản",
+        "japanese"
       ]
     },
     {
@@ -204,7 +226,10 @@
         "kim chi",
         "kimchi",
         "gà hàn",
-        "japchae"
+        "japchae",
+        "món hàn",
+        "hàn quốc",
+        "korean"
       ]
     },
     {
@@ -213,7 +238,8 @@
         "tom yum",
         "tomyum",
         "pad thai",
-        "thái"
+        "thái",
+        "thai "
       ]
     },
     {
@@ -226,7 +252,11 @@
         "vịt quay",
         "xá xíu",
         "bánh bao",
-        "heo quay"
+        "heo quay",
+        "món hoa",
+        "chinese",
+        "hồng kông",
+        "hongkong"
       ]
     },
     {
@@ -238,15 +268,18 @@
     {
       "name": "Hải sản - ốc",
       "keywords": [
-        "ốc ",
-        "ốc",
+        " ốc",
         "hải sản",
         "tôm hùm",
-        "cua",
+        "cua ",
+        "cua,",
         "ghẹ",
         "nghêu",
         "sò ",
-        "mực"
+        "sò điệp",
+        "mực",
+        "hàu",
+        "seafood"
       ]
     },
     {
@@ -268,6 +301,15 @@
       ]
     },
     {
+      "name": "Gỏi cuốn - bò bía",
+      "keywords": [
+        "gỏi cuốn",
+        "bò bía",
+        "cuốn healthy",
+        "bì cuốn"
+      ]
+    },
+    {
       "name": "Ăn vặt",
       "keywords": [
         "bánh tráng",
@@ -277,9 +319,7 @@
         "bột chiên",
         "chân gà",
         "bánh xèo",
-        "bánh khọt",
-        "gỏi cuốn",
-        "bò bía"
+        "bánh khọt"
       ]
     },
     {
@@ -352,7 +392,10 @@
         "bánh plan",
         "tào phớ",
         "đậu hũ nước đường",
-        "rau câu"
+        "rau câu",
+        "tàu hũ",
+        "tàu hủ",
+        "sương sáo"
       ]
     },
     {
@@ -387,5 +430,14 @@
   "khongPhaiAnVat": [
     "Bò kho"
   ],
-  "_ghi_chu_khongPhaiAnVat": "Quán có món thuộc các nhóm trong khongPhaiAnVat thì KHÔNG gắn nhãn Ăn vặt (kể cả khi Grab ghi quán là ăn vặt). Thêm tên nhóm vào đây nếu thấy bị xếp nhầm."
+  "_ghi_chu_khongPhaiAnVat": "Quán có món thuộc các nhóm trong khongPhaiAnVat thì KHÔNG gắn nhãn Ăn vặt (kể cả khi Grab ghi quán là ăn vặt). Thêm tên nhóm vào đây nếu thấy bị xếp nhầm.",
+  "trongSo": {
+    "tenQuan": 3,
+    "nhanGrab": [
+      3,
+      2,
+      1
+    ]
+  },
+  "_ghi_chu_trongSo": "Điểm cộng cho mỗi nhóm món: khớp trong tên quán được tenQuan điểm; khớp nhãn Grab thứ 1, 2, 3 được lần lượt nhanGrab[0], [1], [2] điểm. Nhóm điểm cao nhất là nhóm chính của quán."
 }

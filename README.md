@@ -26,7 +26,7 @@ Trang danh sách của Grab chỉ có tên, loại món, điểm, khoảng cách
 
 | File | Dùng để |
 |---|---|
-| `docs/index.html` | Trang vòng quay: chọn danh sách, nhóm (món ăn / đồ uống / tráng miệng), loại món, điểm, giờ mở cửa |
+| `docs/index.html` | Trang vòng quay, 2 chế độ: **quay chọn quán** hoặc **quay chọn món** (rồi gợi ý quán bán món đó). Lọc theo danh sách, nhóm, loại món, điểm, giờ mở cửa |
 | `docs/data/lists.json`, `docs/data/lists/*.json` | Các danh sách quán (do script tạo) |
 | `docs/manual.json` | **Admin chỉnh tay**, không bị script ghi đè |
 | `categories.json` | **Admin chỉnh** từ khoá phân loại món |
@@ -67,4 +67,6 @@ Sửa ngay trên GitHub (bấm bút chì), Commit xong khoảng 1 phút là tran
 
 ## Phân loại món: `categories.json`
 
-Mỗi nhóm có danh sách từ khoá, xét từ trên xuống. Nhóm cụ thể (Bún bò Huế) để trên, nhóm chung (Món bò, Cơm, Bún) để dưới. Danh sách `khongPhaiAnVat`: quán có món thuộc các nhóm này sẽ không bị gắn nhãn **Ăn vặt** (kể cả khi Grab ghi là ăn vặt), ví dụ `"Bò kho"`. Sửa xong chạy lại script nhập cho các danh sách để gắn nhãn lại.
+Mỗi nhóm có danh sách từ khoá, xét từ trên xuống. Nhóm cụ thể (Bún bò Huế) để trên, nhóm chung (Món bò, Cơm, Bún) để dưới. Cách chấm điểm (`trongSo`): mỗi nhóm món khớp trong **tên quán** được 3 điểm, khớp **nhãn Grab thứ 1 / 2 / 3** được 3 / 2 / 1 điểm. Nhóm cụ thể (Cơm tấm, Bò kho…) luôn xếp trên nhóm chung (Cơm, Món bò…); nhóm đứng đầu là nhóm chính của quán, và quyết định quán thuộc Món ăn, Đồ uống hay Tráng miệng.
+
+Danh sách `khongPhaiAnVat`: quán có món thuộc các nhóm này sẽ không bị gắn nhãn **Ăn vặt** (kể cả khi Grab ghi là ăn vặt), ví dụ `"Bò kho"`. Sửa xong chạy lại script nhập cho các danh sách để gắn nhãn lại.

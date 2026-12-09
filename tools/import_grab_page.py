@@ -82,20 +82,38 @@ def parse_cards(page):
     return out
 
 
+GENERIC = {'Cơm', 'Bún - miến', 'Mì', 'Món bò', 'Món gà', 'Món heo'}
+
+
 def classifier():
+    """Chấm điểm từng nhóm món: tên quán + nhãn Grab theo thứ tự (nhãn 1 nặng nhất)."""
     cfg = json.loads((ROOT / 'categories.json').read_text())
     cats = [(c['name'], [nfc(k.lower()) for k in c['keywords']]) for c in cfg['categories']]
+    order = {name: i for i, (name, _) in enumerate(cats)}
     not_snack = set(cfg.get('khongPhaiAnVat', []))
-    def tags_for(text):
+    w = cfg.get('trongSo', {})
+    w_name, w_labels = w.get('tenQuan', 3), w.get('nhanGrab', [3, 2, 1])
+
+    def match(text):
         t = ' ' + nfc(text.lower()) + ' '
         hit = [name for name, kws in cats if any(k in t for k in kws)]
-        if not_snack & set(hit): hit = [h for h in hit if h != 'Ăn vặt']
-        generic = {'Cơm', 'Bún - miến', 'Mì', 'Món bò', 'Món gà', 'Món heo'}
-        extra = [h for h in hit if h in (DRINK_TAG, DESSERT_TAG)]
-        food = [h for h in hit if h not in extra]
-        spec = [h for h in food if h not in generic]
-        food = (spec[:3] + [h for h in food if h in generic][:1]) if spec else food[:2]
-        return food + extra
+        spec = [h for h in hit if h not in GENERIC]
+        return spec if spec else hit  # có nhóm cụ thể thì bỏ nhóm chung chung trong cùng một chuỗi
+
+    def tags_for(name, labels):
+        score, in_name = {}, set(match(name))
+        for h in in_name: score[h] = score.get(h, 0) + w_name
+        for i, lab in enumerate(labels):
+            wt = w_labels[i] if i < len(w_labels) else 1
+            for h in match(lab): score[h] = score.get(h, 0) + wt
+        if not_snack & set(score): score.pop('Ăn vặt', None)
+        # xếp hạng: nhóm cụ thể trước nhóm chung (Cơm, Mì, Món bò…), rồi điểm cao, rồi có trong tên quán
+        key = lambda h: (h in GENERIC, -score[h], h not in in_name, order[h])
+        ranked = sorted(score, key=key)
+        spec = [h for h in ranked if h not in GENERIC][:4]
+        gen = [h for h in ranked if h in GENERIC][:1]
+        tags = spec + gen
+        return tags, (tags[0] if tags else '')
     return tags_for
 
 
@@ -106,10 +124,11 @@ def main():
     tags_for = classifier()
     keep, kinds = [], {'an': 0, 'uong': 0, 'trangmieng': 0}
     for r in cards:
-        t = tags_for(r['n'] + ' ' + r['c'])
-        food = [x for x in t if x not in (DRINK_TAG, DESSERT_TAG)]
-        r['k'] = 'an' if food else ('uong' if DRINK_TAG in t else ('trangmieng' if DESSERT_TAG in t else 'an'))
+        t, top = tags_for(r['n'], [x.strip() for x in r['c'].split(',') if x.strip()])
+        # nhóm quán theo nhóm món điểm cao nhất (nhãn Grab số 1 + tên quán quyết định chính)
+        r['k'] = 'uong' if top == DRINK_TAG else ('trangmieng' if top == DESSERT_TAG else 'an')
         r['t'] = t
+        if top: r['p'] = top
         kinds[r['k']] += 1
         keep.append({k: v for k, v in r.items() if v not in (None, '', [])})
     keep.sort(key=lambda r: r.get('km') or 99)
