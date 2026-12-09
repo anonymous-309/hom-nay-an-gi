@@ -157,7 +157,7 @@ function slot(){const h=new Date().getHours();return h>=5&&h<10?'s':h>=10&&h<14?
 function kindOf(r){if(r.k==='uong')return 'uong';if(r.k==='trangmieng'||(r.t||[])[0]==='Ăn vặt')return 'xe';return 'an'}
 function kindSel(){const v=$('fKind').value;return v==='auto'?(slot()==='x'?'xe':'an'):v}
 function megaSel(){const v=$('iMega').value;return v==='auto'?(slot()==='x'?'xe':'an'):v}
-const LOAI={xe:['Ăn vặt','Chè - tráng miệng'],vn:['Cơm - xôi','Phở','Bún','Miến','Mì - hủ tiếu','Bánh canh','Cháo','Bánh mì','Bánh cuốn - bánh xèo','Lẩu - nướng - hải sản','Ăn vặt','Chay'],qt:['Nhật','Hàn','Trung Quốc','Thái','Âu - Mỹ','Healthy']};
+const LOAI={xe:['Ăn vặt','Chè - tráng miệng'],vn:['Cơm - xôi','Phở','Bún','Miến','Mì - hủ tiếu','Bánh canh','Cháo','Bánh mì','Bánh cuốn - bánh xèo','Lẩu - nướng - hải sản','Món nhậu - gỏi','Đồ Hoa','Chay'],qt:['Nhật','Hàn','Thái','Ý','Âu - Mỹ','Ấn','Mexico','Singapore - Malaysia - Indo','Trung Đông','Healthy']};
 function ideaBase(){
   const m=megaSel(),v=$('iVung').value;
   return ideas.filter(x=>m==='xe'?(x.mega==='xe'||x.xe):x.mega===m)

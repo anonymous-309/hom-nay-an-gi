@@ -1,8 +1,19 @@
 {
-"_ghi_chu": "Ý tưởng món cho chế độ Quay ý tưởng (gọi đồ về nhà). mega: an (đồ ăn), xe (ăn xế, ăn vặt, chè), uong (đồ uống). vung: vn / qt (chỉ với đồ ăn). loai: nhóm nhỏ (món Việt: Cơm - xôi, Phở, Bún, Miến, Mì - hủ tiếu, Bánh canh, Cháo, Bánh mì, Bánh cuốn - bánh xèo, Lẩu - nướng - hải sản, Chay; quốc tế: Nhật, Hàn, Trung Quốc, Thái, Âu - Mỹ, Healthy; ăn xế: Ăn vặt, Chè - tráng miệng). bua: khung giờ hợp (s sáng 5-10h, t trưa 10-14h, c tối 17-22h, k khuya 22-5h); giờ xế 14-17h gợi ý nhóm ăn xế. xe: true = món ăn cũng hợp làm ăn xế. nhom = nhóm trong categories.json để gợi ý quán; kw = từ khoá tìm trong tên quán; bo = từ khoá loại trừ.",
+"_ghi_chu": "Ý tưởng món cho chế độ Quay ý tưởng (gọi đồ về nhà). mega: an (đồ ăn), xe (ăn xế, ăn vặt, chè), uong (đồ uống). vung: vn / qt (chỉ với đồ ăn). loai: nhóm nhỏ (món Việt: Cơm - xôi, Phở, Bún, Miến, Mì - hủ tiếu, Bánh canh, Cháo, Bánh mì, Bánh cuốn - bánh xèo, Lẩu - nướng - hải sản, Món nhậu - gỏi, Chay, Đồ Hoa; quốc tế: Nhật, Hàn, Thái, Ý, Âu - Mỹ, Ấn, Mexico, Singapore - Malaysia - Indo, Trung Đông, Healthy; ăn xế: Ăn vặt, Chè - tráng miệng). bua: khung giờ hợp (s sáng 5-10h, t trưa 10-14h, c tối 17-22h, k khuya 22-5h); giờ xế 14-17h gợi ý nhóm ăn xế. xe: true = món ăn cũng hợp làm ăn xế. nhom = nhóm trong categories.json để gợi ý quán; kw = từ khoá tìm trong tên quán; bo = từ khoá loại trừ.",
 "ideas": [
 {
 "n": "Phở bò tái nạm",
+"mega": "an",
+"vung": "vn",
+"loai": "Phở",
+"bua": "stck",
+"nhom": "Phở",
+"kw": [
+"phở"
+]
+},
+{
+"n": "Phở bò viên",
 "mega": "an",
 "vung": "vn",
 "loai": "Phở",
@@ -13,11 +24,33 @@
 ]
 },
 {
+"n": "Phở tái lăn",
+"mega": "an",
+"vung": "vn",
+"loai": "Phở",
+"bua": "stc",
+"nhom": "Phở",
+"kw": [
+"tái lăn"
+]
+},
+{
 "n": "Phở gà",
 "mega": "an",
 "vung": "vn",
 "loai": "Phở",
 "bua": "stc",
+"nhom": "Phở",
+"kw": [
+"phở gà"
+]
+},
+{
+"n": "Phở gà trộn",
+"mega": "an",
+"vung": "vn",
+"loai": "Phở",
+"bua": "tc",
 "nhom": "Phở",
 "kw": [
 "phở gà"
@@ -46,11 +79,33 @@
 ]
 },
 {
+"n": "Phở chiên phồng",
+"mega": "an",
+"vung": "vn",
+"loai": "Phở",
+"bua": "tc",
+"nhom": "Phở",
+"kw": [
+"phở chiên"
+]
+},
+{
+"n": "Phở bò sốt vang",
+"mega": "an",
+"vung": "vn",
+"loai": "Phở",
+"bua": "stc",
+"nhom": "Phở",
+"kw": [
+"sốt vang"
+]
+},
+{
 "n": "Bún bò Huế",
 "mega": "an",
 "vung": "vn",
 "loai": "Bún",
-"bua": "stc",
+"bua": "stck",
 "nhom": "Bún bò Huế",
 "kw": [
 "bún bò"
@@ -61,10 +116,21 @@
 "mega": "an",
 "vung": "vn",
 "loai": "Bún",
-"bua": "st",
+"bua": "stc",
 "nhom": "Bún riêu - bún mắm",
 "kw": [
 "bún riêu"
+]
+},
+{
+"n": "Bún riêu ốc",
+"mega": "an",
+"vung": "vn",
+"loai": "Bún",
+"bua": "tc",
+"nhom": "Bún riêu - bún mắm",
+"kw": [
+"riêu ốc"
 ]
 },
 {
@@ -93,6 +159,28 @@
 ]
 },
 {
+"n": "Bún chả cá Nha Trang",
+"mega": "an",
+"vung": "vn",
+"loai": "Bún",
+"bua": "stc",
+"nhom": "Bún riêu - bún mắm",
+"kw": [
+"chả cá"
+]
+},
+{
+"n": "Bún sứa",
+"mega": "an",
+"vung": "vn",
+"loai": "Bún",
+"bua": "tc",
+"nhom": "Bún riêu - bún mắm",
+"kw": [
+"bún sứa"
+]
+},
+{
 "n": "Bún mọc",
 "mega": "an",
 "vung": "vn",
@@ -115,6 +203,50 @@
 ]
 },
 {
+"n": "Bún thang",
+"mega": "an",
+"vung": "vn",
+"loai": "Bún",
+"bua": "st",
+"nhom": "Bún riêu - bún mắm",
+"kw": [
+"bún thang"
+]
+},
+{
+"n": "Bún cá rô đồng",
+"mega": "an",
+"vung": "vn",
+"loai": "Bún",
+"bua": "st",
+"nhom": "Bún riêu - bún mắm",
+"kw": [
+"cá rô"
+]
+},
+{
+"n": "Bún ốc",
+"mega": "an",
+"vung": "vn",
+"loai": "Bún",
+"bua": "tc",
+"nhom": "Bún riêu - bún mắm",
+"kw": [
+"bún ốc"
+]
+},
+{
+"n": "Bún nước lèo Sóc Trăng",
+"mega": "an",
+"vung": "vn",
+"loai": "Bún",
+"bua": "tc",
+"nhom": "Bún riêu - bún mắm",
+"kw": [
+"nước lèo"
+]
+},
+{
 "n": "Bún thịt nướng",
 "mega": "an",
 "vung": "vn",
@@ -123,6 +255,39 @@
 "nhom": "Bún thịt nướng",
 "kw": [
 "bún thịt nướng"
+]
+},
+{
+"n": "Bún chả giò",
+"mega": "an",
+"vung": "vn",
+"loai": "Bún",
+"bua": "tc",
+"nhom": "Bún thịt nướng",
+"kw": [
+"bún chả giò"
+]
+},
+{
+"n": "Bún nem nướng",
+"mega": "an",
+"vung": "vn",
+"loai": "Bún",
+"bua": "tc",
+"nhom": "Bún thịt nướng",
+"kw": [
+"nem nướng"
+]
+},
+{
+"n": "Bún gà nướng",
+"mega": "an",
+"vung": "vn",
+"loai": "Bún",
+"bua": "tc",
+"nhom": "Bún thịt nướng",
+"kw": [
+"bún gà"
 ]
 },
 {
@@ -159,47 +324,80 @@
 ]
 },
 {
-"n": "Bún ốc",
+"n": "Bún mắm nêm",
 "mega": "an",
 "vung": "vn",
 "loai": "Bún",
 "bua": "tc",
 "nhom": "Bún riêu - bún mắm",
 "kw": [
-"bún ốc"
+"mắm nêm"
 ]
 },
 {
-"n": "Bún Thái hải sản",
-"mega": "an",
-"vung": "qt",
-"loai": "Thái",
-"bua": "tc",
-"nhom": "Món Thái",
-"kw": [
-"bún thái"
-]
-},
-{
-"n": "Bún gà nướng",
+"n": "Bò kho",
 "mega": "an",
 "vung": "vn",
 "loai": "Bún",
-"bua": "tc",
-"nhom": "Bún thịt nướng",
+"bua": "stc",
+"nhom": "Bò kho",
 "kw": [
-"bún gà"
+"bò kho"
 ]
 },
 {
-"n": "Bún nước lèo Sóc Trăng",
+"n": "Miến gà",
 "mega": "an",
 "vung": "vn",
-"loai": "Bún",
-"bua": "tc",
-"nhom": "Bún riêu - bún mắm",
+"loai": "Miến",
+"bua": "tck",
+"nhom": "Bún - miến",
 "kw": [
-"nước lèo"
+"miến gà"
+]
+},
+{
+"n": "Miến lươn",
+"mega": "an",
+"vung": "vn",
+"loai": "Miến",
+"bua": "tc",
+"nhom": "Bún - miến",
+"kw": [
+"miến lươn"
+]
+},
+{
+"n": "Miến xào cua",
+"mega": "an",
+"vung": "vn",
+"loai": "Miến",
+"bua": "tc",
+"nhom": "Bún - miến",
+"kw": [
+"miến xào"
+]
+},
+{
+"n": "Miến trộn",
+"mega": "an",
+"vung": "vn",
+"loai": "Miến",
+"bua": "tc",
+"nhom": "Bún - miến",
+"kw": [
+"miến trộn"
+]
+},
+{
+"n": "Miến ngan",
+"mega": "an",
+"vung": "vn",
+"loai": "Miến",
+"bua": "tc",
+"nhom": "Bún - miến",
+"kw": [
+"miến ngan"
 ]
 },
 {
@@ -236,47 +434,36 @@
 ]
 },
 {
-"n": "Mì vịt tiềm",
+"n": "Hủ tiếu Mỹ Tho",
 "mega": "an",
-"vung": "qt",
-"loai": "Trung Quốc",
+"vung": "vn",
+"loai": "Mì - hủ tiếu",
+"bua": "st",
+"nhom": "Hủ tiếu - mì Hoa",
+"kw": [
+"mỹ tho"
+]
+},
+{
+"n": "Hủ tiếu sa tế",
+"mega": "an",
+"vung": "vn",
+"loai": "Mì - hủ tiếu",
+"bua": "stc",
+"nhom": "Hủ tiếu - mì Hoa",
+"kw": [
+"sa tế"
+]
+},
+{
+"n": "Hủ tiếu xào",
+"mega": "an",
+"vung": "vn",
+"loai": "Mì - hủ tiếu",
 "bua": "tck",
 "nhom": "Hủ tiếu - mì Hoa",
 "kw": [
-"mì vịt"
-]
-},
-{
-"n": "Mì hoành thánh",
-"mega": "an",
-"vung": "qt",
-"loai": "Trung Quốc",
-"bua": "stck",
-"nhom": "Hủ tiếu - mì Hoa",
-"kw": [
-"hoành thánh"
-]
-},
-{
-"n": "Sủi cảo",
-"mega": "an",
-"vung": "qt",
-"loai": "Trung Quốc",
-"bua": "tck",
-"nhom": "Hủ tiếu - mì Hoa",
-"kw": [
-"sủi cảo"
-]
-},
-{
-"n": "Mì xá xíu khô",
-"mega": "an",
-"vung": "qt",
-"loai": "Trung Quốc",
-"bua": "tc",
-"nhom": "Hủ tiếu - mì Hoa",
-"kw": [
-"xá xíu"
+"hủ tiếu xào"
 ]
 },
 {
@@ -299,6 +486,39 @@
 "nhom": "Mì Quảng",
 "kw": [
 "cao lầu"
+]
+},
+{
+"n": "Mì xào giòn",
+"mega": "an",
+"vung": "vn",
+"loai": "Mì - hủ tiếu",
+"bua": "tck",
+"nhom": "Mì",
+"kw": [
+"mì xào"
+]
+},
+{
+"n": "Mì gói xào bò",
+"mega": "an",
+"vung": "vn",
+"loai": "Mì - hủ tiếu",
+"bua": "ck",
+"nhom": "Mì",
+"kw": [
+"mì xào"
+]
+},
+{
+"n": "Mì trộn tóp mỡ",
+"mega": "an",
+"vung": "vn",
+"loai": "Mì - hủ tiếu",
+"bua": "tck",
+"nhom": "Mì",
+"kw": [
+"mì trộn"
 ]
 },
 {
@@ -335,36 +555,36 @@
 ]
 },
 {
-"n": "Miến gà",
+"n": "Bánh canh Trảng Bàng",
 "mega": "an",
 "vung": "vn",
-"loai": "Miến",
-"bua": "tck",
-"nhom": "Bún - miến",
-"kw": [
-"miến"
-]
-},
-{
-"n": "Miến lươn",
-"mega": "an",
-"vung": "vn",
-"loai": "Miến",
-"bua": "tc",
-"nhom": "Bún - miến",
-"kw": [
-"miến lươn"
-]
-},
-{
-"n": "Bò kho bánh mì",
-"mega": "an",
-"vung": "vn",
-"loai": "Bánh mì",
+"loai": "Bánh canh",
 "bua": "st",
-"nhom": "Bò kho",
+"nhom": "Bánh canh",
 "kw": [
-"bò kho"
+"trảng bàng"
+]
+},
+{
+"n": "Bánh canh ghẹ",
+"mega": "an",
+"vung": "vn",
+"loai": "Bánh canh",
+"bua": "tc",
+"nhom": "Bánh canh",
+"kw": [
+"bánh canh ghẹ"
+]
+},
+{
+"n": "Bánh canh bột lọc Huế",
+"mega": "an",
+"vung": "vn",
+"loai": "Bánh canh",
+"bua": "st",
+"nhom": "Bánh canh",
+"kw": [
+"bánh canh"
 ]
 },
 {
@@ -423,11 +643,66 @@
 ]
 },
 {
+"n": "Cháo cá lóc rau đắng",
+"mega": "an",
+"vung": "vn",
+"loai": "Cháo",
+"bua": "tck",
+"nhom": "Cháo",
+"kw": [
+"cháo cá"
+]
+},
+{
+"n": "Cháo gà xé",
+"mega": "an",
+"vung": "vn",
+"loai": "Cháo",
+"bua": "sck",
+"nhom": "Cháo",
+"kw": [
+"cháo gà"
+]
+},
+{
+"n": "Cháo trắng hột vịt muối",
+"mega": "an",
+"vung": "vn",
+"loai": "Cháo",
+"bua": "sk",
+"nhom": "Cháo",
+"kw": [
+"cháo"
+]
+},
+{
+"n": "Cháo nghêu",
+"mega": "an",
+"vung": "vn",
+"loai": "Cháo",
+"bua": "ck",
+"nhom": "Cháo",
+"kw": [
+"cháo nghêu"
+]
+},
+{
 "n": "Cơm tấm sườn bì chả",
 "mega": "an",
 "vung": "vn",
 "loai": "Cơm - xôi",
 "bua": "stck",
+"nhom": "Cơm tấm",
+"kw": [
+"cơm tấm"
+]
+},
+{
+"n": "Cơm tấm sườn non",
+"mega": "an",
+"vung": "vn",
+"loai": "Cơm - xôi",
+"bua": "stc",
 "nhom": "Cơm tấm",
 "kw": [
 "cơm tấm"
@@ -441,18 +716,7 @@
 "bua": "tc",
 "nhom": "Cơm gà",
 "kw": [
-"cơm gà"
-]
-},
-{
-"n": "Cơm gà Hải Nam",
-"mega": "an",
-"vung": "qt",
-"loai": "Trung Quốc",
-"bua": "tc",
-"nhom": "Cơm gà",
-"kw": [
-"cơm gà"
+"gà xối mỡ"
 ]
 },
 {
@@ -467,14 +731,14 @@
 ]
 },
 {
-"n": "Cơm chiên dương châu",
+"n": "Cơm gà rô ti",
 "mega": "an",
-"vung": "qt",
-"loai": "Trung Quốc",
-"bua": "tck",
-"nhom": "Cơm",
+"vung": "vn",
+"loai": "Cơm - xôi",
+"bua": "tc",
+"nhom": "Cơm gà",
 "kw": [
-"cơm chiên"
+"rô ti"
 ]
 },
 {
@@ -489,6 +753,28 @@
 ]
 },
 {
+"n": "Cơm chiên cá mặn",
+"mega": "an",
+"vung": "vn",
+"loai": "Cơm - xôi",
+"bua": "tck",
+"nhom": "Cơm",
+"kw": [
+"cá mặn"
+]
+},
+{
+"n": "Cơm rang dưa bò",
+"mega": "an",
+"vung": "vn",
+"loai": "Cơm - xôi",
+"bua": "tc",
+"nhom": "Cơm",
+"kw": [
+"cơm rang"
+]
+},
+{
 "n": "Cơm niêu cá kho",
 "mega": "an",
 "vung": "vn",
@@ -500,14 +786,14 @@
 ]
 },
 {
-"n": "Cơm văn phòng canh chua cá kho",
+"n": "Cơm canh chua cá kho",
 "mega": "an",
 "vung": "vn",
 "loai": "Cơm - xôi",
 "bua": "tc",
 "nhom": "Cơm văn phòng",
 "kw": [
-"cơm văn phòng"
+"canh chua"
 ]
 },
 {
@@ -522,6 +808,17 @@
 ]
 },
 {
+"n": "Cơm cá kho tộ",
+"mega": "an",
+"vung": "vn",
+"loai": "Cơm - xôi",
+"bua": "tc",
+"nhom": "Cơm văn phòng",
+"kw": [
+"kho tộ"
+]
+},
+{
 "n": "Cơm sườn ram mặn",
 "mega": "an",
 "vung": "vn",
@@ -530,6 +827,28 @@
 "nhom": "Cơm văn phòng",
 "kw": [
 "sườn ram"
+]
+},
+{
+"n": "Cơm sườn xào chua ngọt",
+"mega": "an",
+"vung": "vn",
+"loai": "Cơm - xôi",
+"bua": "tc",
+"nhom": "Cơm văn phòng",
+"kw": [
+"chua ngọt"
+]
+},
+{
+"n": "Cơm sườn nướng",
+"mega": "an",
+"vung": "vn",
+"loai": "Cơm - xôi",
+"bua": "stc",
+"nhom": "Cơm tấm",
+"kw": [
+"sườn nướng"
 ]
 },
 {
@@ -544,58 +863,36 @@
 ]
 },
 {
-"n": "Cơm cháy chà bông",
-"mega": "xe",
-"loai": "Ăn vặt",
-"vung": "vn",
-"bua": "tck",
-"nhom": "Ăn vặt",
-"kw": [
-"cơm cháy"
-]
-},
-{
-"n": "Cơm trộn Hàn Quốc",
-"mega": "an",
-"vung": "qt",
-"loai": "Hàn",
-"bua": "tc",
-"nhom": "Món Hàn",
-"kw": [
-"cơm trộn"
-]
-},
-{
-"n": "Cơm lươn Nhật",
-"mega": "an",
-"vung": "qt",
-"loai": "Nhật",
-"bua": "tc",
-"nhom": "Món Nhật",
-"kw": [
-"lươn"
-]
-},
-{
-"n": "Cơm cà ri Nhật",
-"mega": "an",
-"vung": "qt",
-"loai": "Nhật",
-"bua": "tc",
-"nhom": "Món Nhật",
-"kw": [
-"cà ri"
-]
-},
-{
-"n": "Cà ri gà bánh mì",
+"n": "Cơm ếch xào sả ớt",
 "mega": "an",
 "vung": "vn",
-"loai": "Bánh mì",
+"loai": "Cơm - xôi",
+"bua": "tc",
+"nhom": "Cơm văn phòng",
+"kw": [
+"ếch"
+]
+},
+{
+"n": "Cơm hến Huế",
+"mega": "an",
+"vung": "vn",
+"loai": "Cơm - xôi",
+"bua": "st",
+"nhom": "Cơm",
+"kw": [
+"cơm hến"
+]
+},
+{
+"n": "Cánh gà chiên nước mắm",
+"mega": "an",
+"vung": "vn",
+"loai": "Cơm - xôi",
 "bua": "tc",
 "nhom": "Món gà",
 "kw": [
-"cà ri"
+"cánh gà"
 ]
 },
 {
@@ -618,6 +915,28 @@
 "nhom": "Xôi",
 "kw": [
 "xôi gà"
+]
+},
+{
+"n": "Xôi xéo",
+"mega": "an",
+"vung": "vn",
+"loai": "Cơm - xôi",
+"bua": "s",
+"nhom": "Xôi",
+"kw": [
+"xôi xéo"
+]
+},
+{
+"n": "Xôi lạp xưởng",
+"mega": "an",
+"vung": "vn",
+"loai": "Cơm - xôi",
+"bua": "sk",
+"nhom": "Xôi",
+"kw": [
+"xôi"
 ]
 },
 {
@@ -654,14 +973,80 @@
 ]
 },
 {
-"n": "Bánh mì que",
+"n": "Bánh mì heo quay",
 "mega": "an",
 "vung": "vn",
 "loai": "Bánh mì",
-"bua": "ck",
+"bua": "st",
 "nhom": "Bánh mì",
 "kw": [
-"bánh mì que"
+"heo quay"
+]
+},
+{
+"n": "Bánh mì gà",
+"mega": "an",
+"vung": "vn",
+"loai": "Bánh mì",
+"bua": "st",
+"nhom": "Bánh mì",
+"kw": [
+"bánh mì gà"
+]
+},
+{
+"n": "Bánh mì chả cá",
+"mega": "an",
+"vung": "vn",
+"loai": "Bánh mì",
+"bua": "st",
+"nhom": "Bánh mì",
+"kw": [
+"chả cá"
+]
+},
+{
+"n": "Bánh mì Hội An",
+"mega": "an",
+"vung": "vn",
+"loai": "Bánh mì",
+"bua": "stc",
+"nhom": "Bánh mì",
+"kw": [
+"hội an"
+]
+},
+{
+"n": "Bò kho bánh mì",
+"mega": "an",
+"vung": "vn",
+"loai": "Bánh mì",
+"bua": "st",
+"nhom": "Bò kho",
+"kw": [
+"bò kho"
+]
+},
+{
+"n": "Cà ri gà bánh mì",
+"mega": "an",
+"vung": "vn",
+"loai": "Bánh mì",
+"bua": "tc",
+"nhom": "Món gà",
+"kw": [
+"cà ri"
+]
+},
+{
+"n": "Bò né",
+"mega": "an",
+"vung": "vn",
+"loai": "Bánh mì",
+"bua": "s",
+"nhom": "Món bò",
+"kw": [
+"bò né"
 ]
 },
 {
@@ -703,11 +1088,11 @@
 "vung": "vn",
 "loai": "Bánh cuốn - bánh xèo",
 "bua": "tc",
+"xe": true,
 "nhom": "Ăn vặt",
 "kw": [
 "bánh khọt"
-],
-"xe": true
+]
 },
 {
 "n": "Bánh căn",
@@ -715,11 +1100,11 @@
 "vung": "vn",
 "loai": "Bánh cuốn - bánh xèo",
 "bua": "tc",
+"xe": true,
 "nhom": "Ăn vặt",
 "kw": [
 "bánh căn"
-],
-"xe": true
+]
 },
 {
 "n": "Bánh bèo bánh bột lọc",
@@ -727,268 +1112,56 @@
 "vung": "vn",
 "loai": "Bánh cuốn - bánh xèo",
 "bua": "tc",
+"xe": true,
 "nhom": "Ăn vặt",
 "kw": [
 "bánh bèo"
-],
-"xe": true
-},
-{
-"n": "Bánh tráng trộn",
-"mega": "xe",
-"loai": "Ăn vặt",
-"vung": "vn",
-"bua": "ck",
-"nhom": "Ăn vặt",
-"kw": [
-"bánh tráng"
 ]
 },
 {
-"n": "Bánh tráng nướng",
+"n": "Bánh hỏi heo quay",
 "mega": "an",
 "vung": "vn",
-"loai": "Lẩu - nướng - hải sản",
-"bua": "ck",
-"nhom": "Ăn vặt",
+"loai": "Bánh cuốn - bánh xèo",
+"bua": "st",
+"nhom": "Bánh cuốn - bánh ướt",
 "kw": [
-"bánh tráng nướng"
+"bánh hỏi"
 ]
 },
 {
-"n": "Bột chiên",
-"mega": "xe",
-"loai": "Ăn vặt",
-"vung": "vn",
-"bua": "ck",
-"nhom": "Ăn vặt",
-"kw": [
-"bột chiên"
-]
-},
-{
-"n": "Gỏi cuốn",
-"mega": "xe",
-"loai": "Ăn vặt",
-"vung": "vn",
-"bua": "tc",
-"nhom": "Gỏi cuốn - bò bía",
-"kw": [
-"gỏi cuốn"
-],
-"xe": true
-},
-{
-"n": "Bò bía",
-"mega": "xe",
-"loai": "Ăn vặt",
-"vung": "vn",
-"bua": "tc",
-"nhom": "Gỏi cuốn - bò bía",
-"kw": [
-"bò bía"
-],
-"xe": true
-},
-{
-"n": "Nem nướng Nha Trang",
+"n": "Bánh đúc nóng",
 "mega": "an",
 "vung": "vn",
-"loai": "Lẩu - nướng - hải sản",
-"bua": "tc",
-"nhom": "Nướng - BBQ",
+"loai": "Bánh cuốn - bánh xèo",
+"bua": "st",
+"xe": true,
+"nhom": "Ăn vặt",
 "kw": [
-"nem nướng"
+"bánh đúc"
 ]
 },
 {
-"n": "Chả giò",
-"mega": "xe",
-"loai": "Ăn vặt",
+"n": "Bánh tằm bì",
+"mega": "an",
 "vung": "vn",
+"loai": "Bánh cuốn - bánh xèo",
 "bua": "tc",
 "nhom": "Ăn vặt",
 "kw": [
-"chả giò"
+"bánh tằm"
 ]
 },
 {
-"n": "Bánh bao",
+"n": "Bánh ít trần",
 "mega": "an",
-"vung": "qt",
-"loai": "Trung Quốc",
-"bua": "sk",
-"nhom": "Dimsum - món Hoa",
-"kw": [
-"bánh bao"
-],
-"xe": true
-},
-{
-"n": "Há cảo xíu mại",
-"mega": "an",
-"vung": "qt",
-"loai": "Trung Quốc",
-"bua": "stc",
-"nhom": "Dimsum - món Hoa",
-"kw": [
-"há cảo"
-],
-"xe": true
-},
-{
-"n": "Vịt quay",
-"mega": "an",
-"vung": "qt",
-"loai": "Trung Quốc",
+"vung": "vn",
+"loai": "Bánh cuốn - bánh xèo",
 "bua": "tc",
-"nhom": "Dimsum - món Hoa",
-"kw": [
-"vịt quay"
-]
-},
-{
-"n": "Heo quay",
-"mega": "an",
-"vung": "qt",
-"loai": "Trung Quốc",
-"bua": "tc",
-"nhom": "Dimsum - món Hoa",
-"kw": [
-"heo quay"
-]
-},
-{
-"n": "Chân gà sả tắc",
-"mega": "xe",
-"loai": "Ăn vặt",
-"vung": "vn",
-"bua": "ck",
+"xe": true,
 "nhom": "Ăn vặt",
 "kw": [
-"chân gà"
-]
-},
-{
-"n": "Cá viên chiên",
-"mega": "xe",
-"loai": "Ăn vặt",
-"vung": "vn",
-"bua": "ck",
-"nhom": "Ăn vặt",
-"kw": [
-"cá viên"
-]
-},
-{
-"n": "Bắp xào",
-"mega": "xe",
-"loai": "Ăn vặt",
-"vung": "vn",
-"bua": "ck",
-"nhom": "Ăn vặt",
-"kw": [
-"bắp xào"
-]
-},
-{
-"n": "Trứng vịt lộn",
-"mega": "xe",
-"loai": "Ăn vặt",
-"vung": "vn",
-"bua": "ck",
-"nhom": "Ăn vặt",
-"kw": [
-"trứng vịt lộn"
-]
-},
-{
-"n": "Súp cua",
-"mega": "xe",
-"loai": "Ăn vặt",
-"vung": "vn",
-"bua": "sck",
-"nhom": "Ăn vặt",
-"kw": [
-"súp cua"
-],
-"xe": true
-},
-{
-"n": "Ốc len xào dừa",
-"mega": "an",
-"vung": "vn",
-"loai": "Lẩu - nướng - hải sản",
-"bua": "ck",
-"nhom": "Hải sản - ốc",
-"kw": [
-"ốc"
-]
-},
-{
-"n": "Ốc hương nướng muối ớt",
-"mega": "an",
-"vung": "vn",
-"loai": "Lẩu - nướng - hải sản",
-"bua": "ck",
-"nhom": "Hải sản - ốc",
-"kw": [
-"ốc hương"
-]
-},
-{
-"n": "Nghêu hấp sả",
-"mega": "an",
-"vung": "vn",
-"loai": "Lẩu - nướng - hải sản",
-"bua": "ck",
-"nhom": "Hải sản - ốc",
-"kw": [
-"nghêu"
-]
-},
-{
-"n": "Cua rang me",
-"mega": "an",
-"vung": "vn",
-"loai": "Lẩu - nướng - hải sản",
-"bua": "ck",
-"nhom": "Hải sản - ốc",
-"kw": [
-"cua"
-]
-},
-{
-"n": "Tôm nướng",
-"mega": "an",
-"vung": "vn",
-"loai": "Lẩu - nướng - hải sản",
-"bua": "ck",
-"nhom": "Hải sản - ốc",
-"kw": [
-"tôm"
-]
-},
-{
-"n": "Mực nướng",
-"mega": "an",
-"vung": "vn",
-"loai": "Lẩu - nướng - hải sản",
-"bua": "ck",
-"nhom": "Hải sản - ốc",
-"kw": [
-"mực"
-]
-},
-{
-"n": "Lẩu thái",
-"mega": "an",
-"vung": "qt",
-"loai": "Thái",
-"bua": "ck",
-"nhom": "Lẩu",
-"kw": [
-"lẩu thái"
+"bánh ít"
 ]
 },
 {
@@ -1047,36 +1220,47 @@
 ]
 },
 {
-"n": "Lẩu nấm chay",
+"n": "Lẩu riêu cua bắp bò",
 "mega": "an",
 "vung": "vn",
-"loai": "Chay",
+"loai": "Lẩu - nướng - hải sản",
 "bua": "ck",
-"nhom": "Món chay",
+"nhom": "Lẩu",
 "kw": [
-"lẩu nấm"
+"lẩu riêu"
 ]
 },
 {
-"n": "Lẩu Hàn Quốc",
+"n": "Lẩu cá linh bông điên điển",
 "mega": "an",
-"vung": "qt",
-"loai": "Hàn",
+"vung": "vn",
+"loai": "Lẩu - nướng - hải sản",
 "bua": "ck",
-"nhom": "Món Hàn",
+"nhom": "Lẩu",
 "kw": [
-"lẩu"
+"cá linh"
 ]
 },
 {
-"n": "Nướng Hàn Quốc",
+"n": "Lẩu hải sản",
 "mega": "an",
-"vung": "qt",
-"loai": "Hàn",
+"vung": "vn",
+"loai": "Lẩu - nướng - hải sản",
 "bua": "ck",
-"nhom": "Món Hàn",
+"nhom": "Lẩu",
 "kw": [
-"nướng"
+"lẩu hải sản"
+]
+},
+{
+"n": "Lẩu ếch",
+"mega": "an",
+"vung": "vn",
+"loai": "Lẩu - nướng - hải sản",
+"bua": "ck",
+"nhom": "Lẩu",
+"kw": [
+"lẩu ếch"
 ]
 },
 {
@@ -1091,14 +1275,47 @@
 ]
 },
 {
-"n": "Thịt xiên nướng",
+"n": "Gà nướng mật ong",
+"mega": "an",
+"vung": "vn",
+"loai": "Lẩu - nướng - hải sản",
+"bua": "tck",
+"nhom": "Nướng - BBQ",
+"kw": [
+"mật ong"
+]
+},
+{
+"n": "Vịt nướng chao",
 "mega": "an",
 "vung": "vn",
 "loai": "Lẩu - nướng - hải sản",
 "bua": "ck",
 "nhom": "Nướng - BBQ",
 "kw": [
-"xiên"
+"vịt nướng"
+]
+},
+{
+"n": "Sườn nướng",
+"mega": "an",
+"vung": "vn",
+"loai": "Lẩu - nướng - hải sản",
+"bua": "ck",
+"nhom": "Nướng - BBQ",
+"kw": [
+"sườn nướng"
+]
+},
+{
+"n": "Ba chỉ nướng",
+"mega": "an",
+"vung": "vn",
+"loai": "Lẩu - nướng - hải sản",
+"bua": "ck",
+"nhom": "Nướng - BBQ",
+"kw": [
+"ba chỉ"
 ]
 },
 {
@@ -1113,102 +1330,446 @@
 ]
 },
 {
-"n": "Bò né",
+"n": "Ốc len xào dừa",
 "mega": "an",
 "vung": "vn",
-"loai": "Bánh mì",
-"bua": "s",
-"nhom": "Món bò",
-"kw": [
-"bò né"
-]
-},
-{
-"n": "Bít tết",
-"mega": "an",
-"vung": "qt",
-"loai": "Âu - Mỹ",
-"bua": "tc",
-"nhom": "Món bò",
-"kw": [
-"bít tết"
-]
-},
-{
-"n": "Gà rán",
-"mega": "an",
-"vung": "qt",
-"loai": "Âu - Mỹ",
-"bua": "tck",
-"nhom": "Gà rán",
-"kw": [
-"gà rán"
-]
-},
-{
-"n": "Gà xốt cay Hàn Quốc",
-"mega": "an",
-"vung": "qt",
-"loai": "Hàn",
+"loai": "Lẩu - nướng - hải sản",
 "bua": "ck",
-"nhom": "Món Hàn",
+"nhom": "Hải sản - ốc",
 "kw": [
-"gà"
+"ốc"
 ]
 },
 {
-"n": "Cánh gà chiên nước mắm",
+"n": "Ốc hương nướng muối ớt",
 "mega": "an",
 "vung": "vn",
-"loai": "Cơm - xôi",
-"bua": "tc",
-"nhom": "Gà rán",
-"kw": [
-"cánh gà"
-]
-},
-{
-"n": "Burger",
-"mega": "an",
-"vung": "qt",
-"loai": "Âu - Mỹ",
-"bua": "tck",
-"nhom": "Burger",
-"kw": [
-"burger"
-]
-},
-{
-"n": "Pizza",
-"mega": "an",
-"vung": "qt",
-"loai": "Âu - Mỹ",
-"bua": "tck",
-"nhom": "Pizza",
-"kw": [
-"pizza"
-]
-},
-{
-"n": "Mì Ý sốt bò bằm",
-"mega": "an",
-"vung": "qt",
-"loai": "Âu - Mỹ",
-"bua": "tc",
-"nhom": "Mì Ý",
-"kw": [
-"mì ý"
-]
-},
-{
-"n": "Khoai tây chiên",
-"mega": "xe",
-"loai": "Ăn vặt",
-"vung": "qt",
+"loai": "Lẩu - nướng - hải sản",
 "bua": "ck",
+"nhom": "Hải sản - ốc",
+"kw": [
+"ốc hương"
+]
+},
+{
+"n": "Nghêu hấp sả",
+"mega": "an",
+"vung": "vn",
+"loai": "Lẩu - nướng - hải sản",
+"bua": "ck",
+"nhom": "Hải sản - ốc",
+"kw": [
+"nghêu"
+]
+},
+{
+"n": "Cua rang me",
+"mega": "an",
+"vung": "vn",
+"loai": "Lẩu - nướng - hải sản",
+"bua": "ck",
+"nhom": "Hải sản - ốc",
+"kw": [
+"cua"
+]
+},
+{
+"n": "Ghẹ hấp",
+"mega": "an",
+"vung": "vn",
+"loai": "Lẩu - nướng - hải sản",
+"bua": "ck",
+"nhom": "Hải sản - ốc",
+"kw": [
+"ghẹ"
+]
+},
+{
+"n": "Tôm nướng",
+"mega": "an",
+"vung": "vn",
+"loai": "Lẩu - nướng - hải sản",
+"bua": "ck",
+"nhom": "Hải sản - ốc",
+"kw": [
+"tôm"
+]
+},
+{
+"n": "Mực nướng",
+"mega": "an",
+"vung": "vn",
+"loai": "Lẩu - nướng - hải sản",
+"bua": "ck",
+"nhom": "Hải sản - ốc",
+"kw": [
+"mực"
+]
+},
+{
+"n": "Hàu nướng mỡ hành",
+"mega": "an",
+"vung": "vn",
+"loai": "Lẩu - nướng - hải sản",
+"bua": "ck",
+"nhom": "Hải sản - ốc",
+"kw": [
+"hàu"
+]
+},
+{
+"n": "Sò điệp nướng mỡ hành",
+"mega": "an",
+"vung": "vn",
+"loai": "Lẩu - nướng - hải sản",
+"bua": "ck",
+"nhom": "Hải sản - ốc",
+"kw": [
+"sò điệp"
+]
+},
+{
+"n": "Gỏi gà bắp cải",
+"mega": "an",
+"vung": "vn",
+"loai": "Món nhậu - gỏi",
+"bua": "tc",
+"nhom": "Món gà",
+"kw": [
+"gỏi gà"
+]
+},
+{
+"n": "Gỏi ngó sen tôm thịt",
+"mega": "an",
+"vung": "vn",
+"loai": "Món nhậu - gỏi",
+"bua": "tc",
 "nhom": "Ăn vặt",
 "kw": [
-"khoai tây"
+"ngó sen"
+]
+},
+{
+"n": "Bò tái chanh",
+"mega": "an",
+"vung": "vn",
+"loai": "Món nhậu - gỏi",
+"bua": "ck",
+"nhom": "Món bò",
+"kw": [
+"tái chanh"
+]
+},
+{
+"n": "Gà luộc lá chanh",
+"mega": "an",
+"vung": "vn",
+"loai": "Món nhậu - gỏi",
+"bua": "tc",
+"nhom": "Món gà",
+"kw": [
+"gà luộc"
+]
+},
+{
+"n": "Vịt luộc mắm gừng",
+"mega": "an",
+"vung": "vn",
+"loai": "Món nhậu - gỏi",
+"bua": "tc",
+"nhom": "Món gà",
+"kw": [
+"vịt luộc"
+]
+},
+{
+"n": "Lòng xào nghệ",
+"mega": "an",
+"vung": "vn",
+"loai": "Món nhậu - gỏi",
+"bua": "ck",
+"nhom": "Món heo",
+"kw": [
+"lòng"
+]
+},
+{
+"n": "Dê tái chanh",
+"mega": "an",
+"vung": "vn",
+"loai": "Món nhậu - gỏi",
+"bua": "ck",
+"nhom": "Món bò",
+"kw": [
+"dê"
+]
+},
+{
+"n": "Ếch chiên bơ",
+"mega": "an",
+"vung": "vn",
+"loai": "Món nhậu - gỏi",
+"bua": "ck",
+"nhom": "Cơm văn phòng",
+"kw": [
+"ếch"
+]
+},
+{
+"n": "Chân gà nướng",
+"mega": "an",
+"vung": "vn",
+"loai": "Món nhậu - gỏi",
+"bua": "ck",
+"nhom": "Nướng - BBQ",
+"kw": [
+"chân gà"
+]
+},
+{
+"n": "Bún chay",
+"mega": "an",
+"vung": "vn",
+"loai": "Chay",
+"bua": "st",
+"nhom": "Món chay",
+"kw": [
+"chay"
+]
+},
+{
+"n": "Cơm chay",
+"mega": "an",
+"vung": "vn",
+"loai": "Chay",
+"bua": "tc",
+"nhom": "Món chay",
+"kw": [
+"chay"
+]
+},
+{
+"n": "Lẩu nấm chay",
+"mega": "an",
+"vung": "vn",
+"loai": "Chay",
+"bua": "ck",
+"nhom": "Món chay",
+"kw": [
+"lẩu nấm"
+]
+},
+{
+"n": "Phở chay",
+"mega": "an",
+"vung": "vn",
+"loai": "Chay",
+"bua": "st",
+"nhom": "Món chay",
+"kw": [
+"chay"
+]
+},
+{
+"n": "Mì xào chay",
+"mega": "an",
+"vung": "vn",
+"loai": "Chay",
+"bua": "tc",
+"nhom": "Món chay",
+"kw": [
+"chay"
+]
+},
+{
+"n": "Bánh mì chay",
+"mega": "an",
+"vung": "vn",
+"loai": "Chay",
+"bua": "s",
+"nhom": "Món chay",
+"kw": [
+"chay"
+]
+},
+{
+"n": "Há cảo xíu mại",
+"mega": "an",
+"vung": "vn",
+"loai": "Đồ Hoa",
+"bua": "stc",
+"xe": true,
+"nhom": "Đồ Hoa",
+"kw": [
+"há cảo"
+]
+},
+{
+"n": "Dimsum",
+"mega": "an",
+"vung": "vn",
+"loai": "Đồ Hoa",
+"bua": "st",
+"xe": true,
+"nhom": "Đồ Hoa",
+"kw": [
+"dimsum"
+]
+},
+{
+"n": "Vịt quay Bắc Kinh",
+"mega": "an",
+"vung": "vn",
+"loai": "Đồ Hoa",
+"bua": "tc",
+"nhom": "Đồ Hoa",
+"kw": [
+"vịt quay"
+]
+},
+{
+"n": "Heo quay",
+"mega": "an",
+"vung": "vn",
+"loai": "Đồ Hoa",
+"bua": "tc",
+"nhom": "Đồ Hoa",
+"kw": [
+"heo quay"
+]
+},
+{
+"n": "Cơm xá xíu",
+"mega": "an",
+"vung": "vn",
+"loai": "Đồ Hoa",
+"bua": "tc",
+"nhom": "Đồ Hoa",
+"kw": [
+"xá xíu"
+]
+},
+{
+"n": "Bánh bao",
+"mega": "an",
+"vung": "vn",
+"loai": "Đồ Hoa",
+"bua": "sk",
+"xe": true,
+"nhom": "Đồ Hoa",
+"kw": [
+"bánh bao"
+]
+},
+{
+"n": "Cơm gà Hải Nam",
+"mega": "an",
+"vung": "vn",
+"loai": "Đồ Hoa",
+"bua": "tc",
+"nhom": "Cơm gà",
+"kw": [
+"hải nam"
+]
+},
+{
+"n": "Cơm chiên Dương Châu",
+"mega": "an",
+"vung": "vn",
+"loai": "Đồ Hoa",
+"bua": "tck",
+"nhom": "Cơm",
+"kw": [
+"dương châu"
+]
+},
+{
+"n": "Sủi cảo",
+"mega": "an",
+"vung": "vn",
+"loai": "Đồ Hoa",
+"bua": "tck",
+"nhom": "Hủ tiếu - mì Hoa",
+"kw": [
+"sủi cảo"
+]
+},
+{
+"n": "Mì vịt tiềm",
+"mega": "an",
+"vung": "vn",
+"loai": "Đồ Hoa",
+"bua": "tck",
+"nhom": "Hủ tiếu - mì Hoa",
+"kw": [
+"mì vịt"
+]
+},
+{
+"n": "Mì hoành thánh",
+"mega": "an",
+"vung": "vn",
+"loai": "Đồ Hoa",
+"bua": "stck",
+"nhom": "Hủ tiếu - mì Hoa",
+"kw": [
+"hoành thánh"
+]
+},
+{
+"n": "Mì xá xíu khô",
+"mega": "an",
+"vung": "vn",
+"loai": "Đồ Hoa",
+"bua": "tc",
+"nhom": "Hủ tiếu - mì Hoa",
+"kw": [
+"xá xíu"
+]
+},
+{
+"n": "Mì gân bò Đài Loan",
+"mega": "an",
+"vung": "vn",
+"loai": "Đồ Hoa",
+"bua": "tc",
+"nhom": "Hủ tiếu - mì Hoa",
+"kw": [
+"đài loan"
+]
+},
+{
+"n": "Lẩu Tứ Xuyên",
+"mega": "an",
+"vung": "vn",
+"loai": "Đồ Hoa",
+"bua": "ck",
+"nhom": "Lẩu",
+"kw": [
+"tứ xuyên"
+]
+},
+{
+"n": "Lạp xưởng nướng",
+"mega": "an",
+"vung": "vn",
+"loai": "Đồ Hoa",
+"bua": "ck",
+"nhom": "Đồ Hoa",
+"kw": [
+"lạp xưởng"
+]
+},
+{
+"n": "Bánh cuốn Hồng Kông",
+"mega": "an",
+"vung": "vn",
+"loai": "Đồ Hoa",
+"bua": "st",
+"nhom": "Đồ Hoa",
+"kw": [
+"hồng kông"
 ]
 },
 {
@@ -1256,6 +1817,17 @@
 ]
 },
 {
+"n": "Soba lạnh",
+"mega": "an",
+"vung": "qt",
+"loai": "Nhật",
+"bua": "tc",
+"nhom": "Món Nhật",
+"kw": [
+"soba"
+]
+},
+{
 "n": "Tonkatsu",
 "mega": "an",
 "vung": "qt",
@@ -1267,36 +1839,124 @@
 ]
 },
 {
-"n": "Takoyaki",
-"mega": "xe",
-"loai": "Ăn vặt",
+"n": "Cơm lươn Nhật",
+"mega": "an",
 "vung": "qt",
+"loai": "Nhật",
+"bua": "tc",
+"nhom": "Món Nhật",
+"kw": [
+"lươn"
+]
+},
+{
+"n": "Cơm cà ri Nhật",
+"mega": "an",
+"vung": "qt",
+"loai": "Nhật",
+"bua": "tc",
+"nhom": "Món Nhật",
+"kw": [
+"cà ri"
+]
+},
+{
+"n": "Gyudon cơm bò",
+"mega": "an",
+"vung": "qt",
+"loai": "Nhật",
+"bua": "tc",
+"nhom": "Món Nhật",
+"kw": [
+"gyudon"
+]
+},
+{
+"n": "Oyakodon cơm gà trứng",
+"mega": "an",
+"vung": "qt",
+"loai": "Nhật",
+"bua": "tc",
+"nhom": "Món Nhật",
+"kw": [
+"oyakodon"
+]
+},
+{
+"n": "Tempura",
+"mega": "an",
+"vung": "qt",
+"loai": "Nhật",
+"bua": "tc",
+"nhom": "Món Nhật",
+"kw": [
+"tempura"
+]
+},
+{
+"n": "Okonomiyaki",
+"mega": "an",
+"vung": "qt",
+"loai": "Nhật",
+"bua": "tc",
+"nhom": "Món Nhật",
+"kw": [
+"okonomiyaki"
+]
+},
+{
+"n": "Gà karaage",
+"mega": "an",
+"vung": "qt",
+"loai": "Nhật",
+"bua": "tck",
+"nhom": "Món Nhật",
+"kw": [
+"karaage"
+]
+},
+{
+"n": "Yakitori",
+"mega": "an",
+"vung": "qt",
+"loai": "Nhật",
 "bua": "ck",
 "nhom": "Món Nhật",
 "kw": [
-"takoyaki"
+"yakitori"
 ]
 },
 {
-"n": "Kimbap",
-"mega": "xe",
-"loai": "Ăn vặt",
+"n": "Gà teriyaki",
+"mega": "an",
 "vung": "qt",
+"loai": "Nhật",
+"bua": "tc",
+"nhom": "Món Nhật",
+"kw": [
+"teriyaki"
+]
+},
+{
+"n": "Bento",
+"mega": "an",
+"vung": "qt",
+"loai": "Nhật",
+"bua": "tc",
+"nhom": "Món Nhật",
+"kw": [
+"bento"
+]
+},
+{
+"n": "Cơm trộn Hàn Quốc",
+"mega": "an",
+"vung": "qt",
+"loai": "Hàn",
 "bua": "tc",
 "nhom": "Món Hàn",
 "kw": [
-"kimbap"
-]
-},
-{
-"n": "Tokbokki",
-"mega": "xe",
-"loai": "Ăn vặt",
-"vung": "qt",
-"bua": "ck",
-"nhom": "Món Hàn",
-"kw": [
-"tokbokki"
+"cơm trộn"
 ]
 },
 {
@@ -1322,6 +1982,105 @@
 ]
 },
 {
+"n": "Mì lạnh Hàn Quốc",
+"mega": "an",
+"vung": "qt",
+"loai": "Hàn",
+"bua": "tc",
+"nhom": "Món Hàn",
+"kw": [
+"mì lạnh"
+]
+},
+{
+"n": "Lẩu quân đội",
+"mega": "an",
+"vung": "qt",
+"loai": "Hàn",
+"bua": "ck",
+"nhom": "Món Hàn",
+"kw": [
+"lẩu"
+]
+},
+{
+"n": "Nướng Hàn Quốc",
+"mega": "an",
+"vung": "qt",
+"loai": "Hàn",
+"bua": "ck",
+"nhom": "Món Hàn",
+"kw": [
+"nướng"
+]
+},
+{
+"n": "Gà rán Hàn Quốc",
+"mega": "an",
+"vung": "qt",
+"loai": "Hàn",
+"bua": "tck",
+"nhom": "Món Hàn",
+"kw": [
+"gà"
+]
+},
+{
+"n": "Canh kim chi",
+"mega": "an",
+"vung": "qt",
+"loai": "Hàn",
+"bua": "tc",
+"nhom": "Món Hàn",
+"kw": [
+"kim chi"
+]
+},
+{
+"n": "Canh sườn bò Hàn",
+"mega": "an",
+"vung": "qt",
+"loai": "Hàn",
+"bua": "tc",
+"nhom": "Món Hàn",
+"kw": [
+"canh sườn"
+]
+},
+{
+"n": "Bulgogi",
+"mega": "an",
+"vung": "qt",
+"loai": "Hàn",
+"bua": "tc",
+"nhom": "Món Hàn",
+"kw": [
+"bulgogi"
+]
+},
+{
+"n": "Cơm chiên kim chi",
+"mega": "an",
+"vung": "qt",
+"loai": "Hàn",
+"bua": "tc",
+"nhom": "Món Hàn",
+"kw": [
+"kim chi"
+]
+},
+{
+"n": "Miến trộn Japchae",
+"mega": "an",
+"vung": "qt",
+"loai": "Hàn",
+"bua": "tc",
+"nhom": "Món Hàn",
+"kw": [
+"japchae"
+]
+},
+{
 "n": "Pad Thái",
 "mega": "an",
 "vung": "qt",
@@ -1341,6 +2100,28 @@
 "nhom": "Món Thái",
 "kw": [
 "tom yum"
+]
+},
+{
+"n": "Lẩu Thái",
+"mega": "an",
+"vung": "qt",
+"loai": "Thái",
+"bua": "ck",
+"nhom": "Món Thái",
+"kw": [
+"lẩu thái"
+]
+},
+{
+"n": "Bún Thái hải sản",
+"mega": "an",
+"vung": "qt",
+"loai": "Thái",
+"bua": "tc",
+"nhom": "Món Thái",
+"kw": [
+"bún thái"
 ]
 },
 {
@@ -1366,25 +2147,476 @@
 ]
 },
 {
-"n": "Bún chay",
+"n": "Cà ri xanh Thái",
 "mega": "an",
-"vung": "vn",
-"loai": "Chay",
-"bua": "st",
-"nhom": "Món chay",
+"vung": "qt",
+"loai": "Thái",
+"bua": "tc",
+"nhom": "Món Thái",
 "kw": [
-"chay"
+"cà ri"
 ]
 },
 {
-"n": "Cơm chay",
+"n": "Cơm gà xào lá húng quế",
 "mega": "an",
-"vung": "vn",
-"loai": "Chay",
+"vung": "qt",
+"loai": "Thái",
 "bua": "tc",
-"nhom": "Món chay",
+"nhom": "Món Thái",
 "kw": [
-"chay"
+"húng quế"
+]
+},
+{
+"n": "Khao soi mì cà ri",
+"mega": "an",
+"vung": "qt",
+"loai": "Thái",
+"bua": "tc",
+"nhom": "Món Thái",
+"kw": [
+"khao soi"
+]
+},
+{
+"n": "Mì Ý sốt bò bằm",
+"mega": "an",
+"vung": "qt",
+"loai": "Ý",
+"bua": "tc",
+"nhom": "Mì Ý",
+"kw": [
+"mì ý"
+]
+},
+{
+"n": "Mì Ý carbonara",
+"mega": "an",
+"vung": "qt",
+"loai": "Ý",
+"bua": "tc",
+"nhom": "Mì Ý",
+"kw": [
+"carbonara"
+]
+},
+{
+"n": "Mì Ý hải sản",
+"mega": "an",
+"vung": "qt",
+"loai": "Ý",
+"bua": "tc",
+"nhom": "Mì Ý",
+"kw": [
+"mì ý"
+]
+},
+{
+"n": "Mì Ý cua sốt kem",
+"mega": "an",
+"vung": "qt",
+"loai": "Ý",
+"bua": "tc",
+"nhom": "Mì Ý",
+"kw": [
+"mì ý"
+]
+},
+{
+"n": "Pizza Margherita",
+"mega": "an",
+"vung": "qt",
+"loai": "Ý",
+"bua": "tck",
+"nhom": "Pizza",
+"kw": [
+"pizza"
+]
+},
+{
+"n": "Pizza hải sản",
+"mega": "an",
+"vung": "qt",
+"loai": "Ý",
+"bua": "tck",
+"nhom": "Pizza",
+"kw": [
+"pizza"
+]
+},
+{
+"n": "Pizza 4 loại phô mai",
+"mega": "an",
+"vung": "qt",
+"loai": "Ý",
+"bua": "tck",
+"nhom": "Pizza",
+"kw": [
+"pizza"
+]
+},
+{
+"n": "Lasagna",
+"mega": "an",
+"vung": "qt",
+"loai": "Ý",
+"bua": "tc",
+"nhom": "Mì Ý",
+"kw": [
+"lasagna"
+]
+},
+{
+"n": "Risotto nấm",
+"mega": "an",
+"vung": "qt",
+"loai": "Ý",
+"bua": "tc",
+"nhom": "Món Ý",
+"kw": [
+"risotto"
+]
+},
+{
+"n": "Gnocchi",
+"mega": "an",
+"vung": "qt",
+"loai": "Ý",
+"bua": "tc",
+"nhom": "Món Ý",
+"kw": [
+"gnocchi"
+]
+},
+{
+"n": "Burger bò",
+"mega": "an",
+"vung": "qt",
+"loai": "Âu - Mỹ",
+"bua": "tck",
+"nhom": "Burger",
+"kw": [
+"burger"
+]
+},
+{
+"n": "Gà rán",
+"mega": "an",
+"vung": "qt",
+"loai": "Âu - Mỹ",
+"bua": "tck",
+"nhom": "Gà rán",
+"kw": [
+"gà rán"
+]
+},
+{
+"n": "Bít tết",
+"mega": "an",
+"vung": "qt",
+"loai": "Âu - Mỹ",
+"bua": "tc",
+"nhom": "Món bò",
+"kw": [
+"bít tết"
+]
+},
+{
+"n": "Sườn nướng BBQ kiểu Mỹ",
+"mega": "an",
+"vung": "qt",
+"loai": "Âu - Mỹ",
+"bua": "tc",
+"nhom": "Nướng - BBQ",
+"kw": [
+"bbq"
+]
+},
+{
+"n": "Fish and chips",
+"mega": "an",
+"vung": "qt",
+"loai": "Âu - Mỹ",
+"bua": "tc",
+"nhom": "Món Âu",
+"kw": [
+"fish"
+]
+},
+{
+"n": "Sandwich gà",
+"mega": "an",
+"vung": "qt",
+"loai": "Âu - Mỹ",
+"bua": "st",
+"nhom": "Bánh mì",
+"kw": [
+"sandwich"
+]
+},
+{
+"n": "Súp bí đỏ",
+"mega": "an",
+"vung": "qt",
+"loai": "Âu - Mỹ",
+"bua": "tc",
+"nhom": "Món Âu",
+"kw": [
+"súp"
+]
+},
+{
+"n": "Cánh gà buffalo",
+"mega": "an",
+"vung": "qt",
+"loai": "Âu - Mỹ",
+"bua": "ck",
+"nhom": "Gà rán",
+"kw": [
+"cánh gà"
+]
+},
+{
+"n": "Mac and cheese",
+"mega": "an",
+"vung": "qt",
+"loai": "Âu - Mỹ",
+"bua": "tc",
+"nhom": "Món Âu",
+"kw": [
+"mac"
+]
+},
+{
+"n": "Salad Caesar",
+"mega": "an",
+"vung": "qt",
+"loai": "Âu - Mỹ",
+"bua": "tc",
+"nhom": "Salad - healthy",
+"kw": [
+"caesar"
+]
+},
+{
+"n": "Cà ri gà bơ Ấn Độ",
+"mega": "an",
+"vung": "qt",
+"loai": "Ấn",
+"bua": "tc",
+"nhom": "Món Ấn",
+"kw": [
+"cà ri"
+]
+},
+{
+"n": "Cơm biryani",
+"mega": "an",
+"vung": "qt",
+"loai": "Ấn",
+"bua": "tc",
+"nhom": "Món Ấn",
+"kw": [
+"biryani"
+]
+},
+{
+"n": "Bánh naan phô mai",
+"mega": "an",
+"vung": "qt",
+"loai": "Ấn",
+"bua": "tc",
+"nhom": "Món Ấn",
+"kw": [
+"naan"
+]
+},
+{
+"n": "Cà ri cừu",
+"mega": "an",
+"vung": "qt",
+"loai": "Ấn",
+"bua": "tc",
+"nhom": "Món Ấn",
+"kw": [
+"cừu"
+]
+},
+{
+"n": "Gà tandoori",
+"mega": "an",
+"vung": "qt",
+"loai": "Ấn",
+"bua": "tc",
+"nhom": "Món Ấn",
+"kw": [
+"tandoori"
+]
+},
+{
+"n": "Cà ri đậu lăng",
+"mega": "an",
+"vung": "qt",
+"loai": "Ấn",
+"bua": "tc",
+"nhom": "Món Ấn",
+"kw": [
+"dal"
+]
+},
+{
+"n": "Taco",
+"mega": "an",
+"vung": "qt",
+"loai": "Mexico",
+"bua": "tc",
+"nhom": "Món Mexico",
+"kw": [
+"taco"
+]
+},
+{
+"n": "Burrito",
+"mega": "an",
+"vung": "qt",
+"loai": "Mexico",
+"bua": "tc",
+"nhom": "Món Mexico",
+"kw": [
+"burrito"
+]
+},
+{
+"n": "Quesadilla",
+"mega": "an",
+"vung": "qt",
+"loai": "Mexico",
+"bua": "tc",
+"nhom": "Món Mexico",
+"kw": [
+"quesadilla"
+]
+},
+{
+"n": "Gà fajitas",
+"mega": "an",
+"vung": "qt",
+"loai": "Mexico",
+"bua": "tc",
+"nhom": "Món Mexico",
+"kw": [
+"fajita"
+]
+},
+{
+"n": "Laksa",
+"mega": "an",
+"vung": "qt",
+"loai": "Singapore - Malaysia - Indo",
+"bua": "tc",
+"nhom": "Món Đông Nam Á",
+"kw": [
+"laksa"
+]
+},
+{
+"n": "Mì xào Singapore",
+"mega": "an",
+"vung": "qt",
+"loai": "Singapore - Malaysia - Indo",
+"bua": "tc",
+"nhom": "Món Đông Nam Á",
+"kw": [
+"singapore"
+]
+},
+{
+"n": "Nasi lemak",
+"mega": "an",
+"vung": "qt",
+"loai": "Singapore - Malaysia - Indo",
+"bua": "stc",
+"nhom": "Món Đông Nam Á",
+"kw": [
+"nasi"
+]
+},
+{
+"n": "Cơm gà Ayam penyet",
+"mega": "an",
+"vung": "qt",
+"loai": "Singapore - Malaysia - Indo",
+"bua": "tc",
+"nhom": "Món Đông Nam Á",
+"kw": [
+"ayam"
+]
+},
+{
+"n": "Cơm chiên Nasi goreng",
+"mega": "an",
+"vung": "qt",
+"loai": "Singapore - Malaysia - Indo",
+"bua": "tc",
+"nhom": "Món Đông Nam Á",
+"kw": [
+"nasi goreng"
+]
+},
+{
+"n": "Cua sốt ớt Singapore",
+"mega": "an",
+"vung": "qt",
+"loai": "Singapore - Malaysia - Indo",
+"bua": "ck",
+"nhom": "Hải sản - ốc",
+"kw": [
+"cua"
+]
+},
+{
+"n": "Kebab Thổ Nhĩ Kỳ",
+"mega": "an",
+"vung": "qt",
+"loai": "Trung Đông",
+"bua": "tck",
+"nhom": "Món Trung Đông",
+"kw": [
+"kebab"
+]
+},
+{
+"n": "Bánh mì Doner Kebab",
+"mega": "an",
+"vung": "qt",
+"loai": "Trung Đông",
+"bua": "tck",
+"nhom": "Món Trung Đông",
+"kw": [
+"doner"
+]
+},
+{
+"n": "Shawarma gà",
+"mega": "an",
+"vung": "qt",
+"loai": "Trung Đông",
+"bua": "tc",
+"nhom": "Món Trung Đông",
+"kw": [
+"shawarma"
+]
+},
+{
+"n": "Cơm kebab",
+"mega": "an",
+"vung": "qt",
+"loai": "Trung Đông",
+"bua": "tc",
+"nhom": "Món Trung Đông",
+"kw": [
+"kebab"
 ]
 },
 {
@@ -1410,33 +2642,337 @@
 ]
 },
 {
+"n": "Cơm gạo lứt ức gà",
+"mega": "an",
+"vung": "qt",
+"loai": "Healthy",
+"bua": "tc",
+"nhom": "Salad - healthy",
+"kw": [
+"eat clean"
+]
+},
+{
+"n": "Salad cá ngừ",
+"mega": "an",
+"vung": "qt",
+"loai": "Healthy",
+"bua": "tc",
+"nhom": "Salad - healthy",
+"kw": [
+"salad"
+]
+},
+{
+"n": "Wrap gà",
+"mega": "an",
+"vung": "qt",
+"loai": "Healthy",
+"bua": "tc",
+"nhom": "Salad - healthy",
+"kw": [
+"wrap"
+]
+},
+{
+"n": "Bánh tráng trộn",
+"mega": "xe",
+"loai": "Ăn vặt",
+"kw": [
+"bánh tráng"
+]
+},
+{
+"n": "Bánh tráng nướng",
+"mega": "xe",
+"loai": "Ăn vặt",
+"kw": [
+"bánh tráng nướng"
+]
+},
+{
+"n": "Bánh tráng cuốn",
+"mega": "xe",
+"loai": "Ăn vặt",
+"kw": [
+"bánh tráng"
+]
+},
+{
+"n": "Bột chiên",
+"mega": "xe",
+"loai": "Ăn vặt",
+"kw": [
+"bột chiên"
+]
+},
+{
+"n": "Gỏi cuốn",
+"mega": "xe",
+"loai": "Ăn vặt",
+"nhom": "Gỏi cuốn - bò bía",
+"kw": [
+"gỏi cuốn"
+]
+},
+{
+"n": "Bò bía",
+"mega": "xe",
+"loai": "Ăn vặt",
+"nhom": "Gỏi cuốn - bò bía",
+"kw": [
+"bò bía"
+]
+},
+{
+"n": "Chả giò",
+"mega": "xe",
+"loai": "Ăn vặt",
+"kw": [
+"chả giò"
+]
+},
+{
+"n": "Nem chua rán",
+"mega": "xe",
+"loai": "Ăn vặt",
+"kw": [
+"nem chua"
+]
+},
+{
+"n": "Chân gà sả tắc",
+"mega": "xe",
+"loai": "Ăn vặt",
+"kw": [
+"chân gà"
+]
+},
+{
+"n": "Cá viên chiên",
+"mega": "xe",
+"loai": "Ăn vặt",
+"kw": [
+"cá viên"
+]
+},
+{
+"n": "Bắp xào",
+"mega": "xe",
+"loai": "Ăn vặt",
+"kw": [
+"bắp xào"
+]
+},
+{
+"n": "Trứng vịt lộn",
+"mega": "xe",
+"loai": "Ăn vặt",
+"kw": [
+"trứng vịt lộn"
+]
+},
+{
+"n": "Hột vịt lộn xào me",
+"mega": "xe",
+"loai": "Ăn vặt",
+"kw": [
+"xào me"
+]
+},
+{
+"n": "Súp cua",
+"mega": "xe",
+"loai": "Ăn vặt",
+"kw": [
+"súp cua"
+]
+},
+{
+"n": "Phá lấu",
+"mega": "xe",
+"loai": "Ăn vặt",
+"kw": [
+"phá lấu"
+]
+},
+{
+"n": "Khoai lang lắc phô mai",
+"mega": "xe",
+"loai": "Ăn vặt",
+"kw": [
+"khoai"
+]
+},
+{
+"n": "Trái cây lắc",
+"mega": "xe",
+"loai": "Ăn vặt",
+"kw": [
+"trái cây"
+]
+},
+{
+"n": "Gỏi khô bò",
+"mega": "xe",
+"loai": "Ăn vặt",
+"kw": [
+"khô bò"
+]
+},
+{
+"n": "Ốc luộc",
+"mega": "xe",
+"loai": "Ăn vặt",
+"nhom": "Hải sản - ốc",
+"kw": [
+"ốc"
+]
+},
+{
+"n": "Bánh mì que",
+"mega": "xe",
+"loai": "Ăn vặt",
+"nhom": "Bánh mì",
+"kw": [
+"bánh mì que"
+]
+},
+{
+"n": "Bánh mì nướng muối ớt",
+"mega": "xe",
+"loai": "Ăn vặt",
+"nhom": "Bánh mì",
+"kw": [
+"muối ớt"
+]
+},
+{
+"n": "Xúc xích nướng",
+"mega": "xe",
+"loai": "Ăn vặt",
+"kw": [
+"xúc xích"
+]
+},
+{
+"n": "Bánh gối",
+"mega": "xe",
+"loai": "Ăn vặt",
+"kw": [
+"bánh gối"
+]
+},
+{
+"n": "Bánh chuối chiên",
+"mega": "xe",
+"loai": "Ăn vặt",
+"kw": [
+"chuối chiên"
+]
+},
+{
+"n": "Khoai mì chiên",
+"mega": "xe",
+"loai": "Ăn vặt",
+"kw": [
+"khoai mì"
+]
+},
+{
+"n": "Takoyaki",
+"mega": "xe",
+"loai": "Ăn vặt",
+"nhom": "Món Nhật",
+"kw": [
+"takoyaki"
+]
+},
+{
+"n": "Tokbokki",
+"mega": "xe",
+"loai": "Ăn vặt",
+"nhom": "Món Hàn",
+"kw": [
+"tokbokki"
+]
+},
+{
+"n": "Kimbap",
+"mega": "xe",
+"loai": "Ăn vặt",
+"nhom": "Món Hàn",
+"kw": [
+"kimbap"
+]
+},
+{
+"n": "Chả cá Hàn Quốc",
+"mega": "xe",
+"loai": "Ăn vặt",
+"nhom": "Món Hàn",
+"kw": [
+"chả cá"
+]
+},
+{
+"n": "Khoai tây chiên",
+"mega": "xe",
+"loai": "Ăn vặt",
+"nhom": "Ăn vặt",
+"kw": [
+"khoai tây"
+]
+},
+{
+"n": "Hot dog",
+"mega": "xe",
+"loai": "Ăn vặt",
+"nhom": "Ăn vặt",
+"kw": [
+"hot dog"
+]
+},
+{
 "n": "Bánh mì bơ tỏi",
 "mega": "xe",
 "loai": "Ăn vặt",
-"vung": "qt",
-"bua": "ck",
 "nhom": "Ăn vặt",
 "kw": [
 "bơ tỏi"
 ]
 },
 {
-"n": "Dimsum",
-"mega": "an",
-"vung": "qt",
-"loai": "Trung Quốc",
-"bua": "st",
-"nhom": "Dimsum - món Hoa",
+"n": "Nachos",
+"mega": "xe",
+"loai": "Ăn vặt",
+"nhom": "Món Mexico",
 "kw": [
-"dimsum"
+"nachos"
+]
+},
+{
+"n": "Samosa",
+"mega": "xe",
+"loai": "Ăn vặt",
+"nhom": "Món Ấn",
+"kw": [
+"samosa"
+]
+},
+{
+"n": "Sate xiên",
+"mega": "xe",
+"loai": "Ăn vặt",
+"nhom": "Nướng - BBQ",
+"kw": [
+"xiên"
 ]
 },
 {
 "n": "Chè thập cẩm",
 "mega": "xe",
 "loai": "Chè - tráng miệng",
-"bua": "tck",
-"nhom": "Tráng miệng",
 "kw": [
 "chè"
 ]
@@ -1445,18 +2981,46 @@
 "n": "Chè Thái",
 "mega": "xe",
 "loai": "Chè - tráng miệng",
-"bua": "tck",
-"nhom": "Tráng miệng",
 "kw": [
 "chè thái"
+]
+},
+{
+"n": "Chè khúc bạch",
+"mega": "xe",
+"loai": "Chè - tráng miệng",
+"kw": [
+"khúc bạch"
+]
+},
+{
+"n": "Chè bưởi",
+"mega": "xe",
+"loai": "Chè - tráng miệng",
+"kw": [
+"chè bưởi"
+]
+},
+{
+"n": "Chè mè đen",
+"mega": "xe",
+"loai": "Chè - tráng miệng",
+"kw": [
+"mè đen"
+]
+},
+{
+"n": "Sâm bổ lượng",
+"mega": "xe",
+"loai": "Chè - tráng miệng",
+"kw": [
+"sâm bổ lượng"
 ]
 },
 {
 "n": "Tàu hũ nước đường",
 "mega": "xe",
 "loai": "Chè - tráng miệng",
-"bua": "ck",
-"nhom": "Tráng miệng",
 "kw": [
 "tàu hũ"
 ]
@@ -1465,8 +3029,6 @@
 "n": "Sữa chua nếp cẩm",
 "mega": "xe",
 "loai": "Chè - tráng miệng",
-"bua": "tc",
-"nhom": "Tráng miệng",
 "kw": [
 "sữa chua"
 ]
@@ -1475,84 +3037,256 @@
 "n": "Bánh flan",
 "mega": "xe",
 "loai": "Chè - tráng miệng",
-"bua": "tc",
-"nhom": "Tráng miệng",
 "kw": [
 "flan"
+]
+},
+{
+"n": "Rau câu dừa",
+"mega": "xe",
+"loai": "Chè - tráng miệng",
+"kw": [
+"rau câu"
 ]
 },
 {
 "n": "Kem",
 "mega": "xe",
 "loai": "Chè - tráng miệng",
-"bua": "tc",
-"nhom": "Tráng miệng",
 "kw": [
 "kem"
+]
+},
+{
+"n": "Kem bơ",
+"mega": "xe",
+"loai": "Chè - tráng miệng",
+"kw": [
+"kem bơ"
 ]
 },
 {
 "n": "Bingsu",
 "mega": "xe",
 "loai": "Chè - tráng miệng",
-"bua": "tc",
-"nhom": "Tráng miệng",
 "kw": [
 "bingsu"
 ]
 },
 {
+"n": "Tiramisu",
+"mega": "xe",
+"loai": "Chè - tráng miệng",
+"kw": [
+"tiramisu"
+]
+},
+{
+"n": "Bánh crepe sầu riêng",
+"mega": "xe",
+"loai": "Chè - tráng miệng",
+"kw": [
+"crepe"
+]
+},
+{
+"n": "Bánh su kem",
+"mega": "xe",
+"loai": "Chè - tráng miệng",
+"kw": [
+"su kem"
+]
+},
+{
+"n": "Hoa quả dầm",
+"mega": "xe",
+"loai": "Chè - tráng miệng",
+"kw": [
+"hoa quả dầm"
+]
+},
+{
+"n": "Xôi xoài Thái",
+"mega": "xe",
+"loai": "Chè - tráng miệng",
+"kw": [
+"xôi xoài"
+]
+},
+{
 "n": "Trà sữa trân châu",
 "mega": "uong",
-"bua": "tck",
 "nhom": "Đồ uống",
 "kw": [
 "trà sữa"
 ]
 },
 {
+"n": "Trà sữa matcha",
+"mega": "uong",
+"nhom": "Đồ uống",
+"kw": [
+"matcha"
+]
+},
+{
+"n": "Sữa tươi trân châu đường đen",
+"mega": "uong",
+"nhom": "Đồ uống",
+"kw": [
+"đường đen"
+]
+},
+{
 "n": "Cà phê sữa đá",
 "mega": "uong",
-"bua": "st",
 "nhom": "Đồ uống",
 "kw": [
 "cà phê"
 ]
 },
 {
+"n": "Bạc xỉu",
+"mega": "uong",
+"nhom": "Đồ uống",
+"kw": [
+"bạc xỉu"
+]
+},
+{
+"n": "Cà phê muối",
+"mega": "uong",
+"nhom": "Đồ uống",
+"kw": [
+"cà phê muối"
+]
+},
+{
+"n": "Cà phê dừa",
+"mega": "uong",
+"nhom": "Đồ uống",
+"kw": [
+"cà phê"
+]
+},
+{
+"n": "Matcha latte",
+"mega": "uong",
+"nhom": "Đồ uống",
+"kw": [
+"matcha"
+]
+},
+{
 "n": "Sinh tố bơ",
 "mega": "uong",
-"bua": "tc",
 "nhom": "Đồ uống",
 "kw": [
 "sinh tố"
 ]
 },
 {
+"n": "Sinh tố xoài",
+"mega": "uong",
+"nhom": "Đồ uống",
+"kw": [
+"sinh tố"
+]
+},
+{
+"n": "Nước ép cam",
+"mega": "uong",
+"nhom": "Đồ uống",
+"kw": [
+"nước ép"
+]
+},
+{
+"n": "Nước ép dưa hấu",
+"mega": "uong",
+"nhom": "Đồ uống",
+"kw": [
+"nước ép"
+]
+},
+{
 "n": "Nước mía",
 "mega": "uong",
-"bua": "tc",
 "nhom": "Đồ uống",
 "kw": [
 "nước mía"
 ]
 },
 {
+"n": "Nước dừa",
+"mega": "uong",
+"nhom": "Đồ uống",
+"kw": [
+"nước dừa"
+]
+},
+{
 "n": "Trà chanh",
 "mega": "uong",
-"bua": "tc",
 "nhom": "Đồ uống",
 "kw": [
 "trà chanh"
 ]
 },
 {
-"n": "Nước ép cam",
+"n": "Trà đào cam sả",
 "mega": "uong",
-"bua": "st",
 "nhom": "Đồ uống",
 "kw": [
-"nước ép"
+"trà đào"
+]
+},
+{
+"n": "Trà vải",
+"mega": "uong",
+"nhom": "Đồ uống",
+"kw": [
+"trà vải"
+]
+},
+{
+"n": "Trà tắc",
+"mega": "uong",
+"nhom": "Đồ uống",
+"kw": [
+"trà tắc"
+]
+},
+{
+"n": "Soda chanh dây",
+"mega": "uong",
+"nhom": "Đồ uống",
+"kw": [
+"soda"
+]
+},
+{
+"n": "Rau má đậu xanh",
+"mega": "uong",
+"nhom": "Đồ uống",
+"kw": [
+"rau má"
+]
+},
+{
+"n": "Sữa đậu nành",
+"mega": "uong",
+"nhom": "Đồ uống",
+"kw": [
+"đậu nành"
+]
+},
+{
+"n": "Kombucha",
+"mega": "uong",
+"nhom": "Đồ uống",
+"kw": [
+"kombucha"
 ]
 }
 ]

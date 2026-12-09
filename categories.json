@@ -176,9 +176,31 @@
       ]
     },
     {
+      "name": "Món Âu",
+      "keywords": [
+        "món âu",
+        "western",
+        "steak",
+        "fish and chips",
+        "sandwich",
+        "súp kem",
+        "mac and cheese"
+      ]
+    },
+    {
       "name": "Burger",
       "keywords": [
         "burger"
+      ]
+    },
+    {
+      "name": "Món Ý",
+      "keywords": [
+        "món ý",
+        "italian",
+        "lasagna",
+        "risotto",
+        "gnocchi"
       ]
     },
     {
@@ -215,6 +237,51 @@
       ]
     },
     {
+      "name": "Món Ấn",
+      "keywords": [
+        "ấn độ",
+        "indian",
+        "naan",
+        "tandoori",
+        "biryani",
+        "masala",
+        "samosa"
+      ]
+    },
+    {
+      "name": "Món Mexico",
+      "keywords": [
+        "mexico",
+        "mexican",
+        "taco",
+        "burrito",
+        "quesadilla",
+        "nachos"
+      ]
+    },
+    {
+      "name": "Món Đông Nam Á",
+      "keywords": [
+        "singapore",
+        "malaysia",
+        "indonesia",
+        "laksa",
+        "nasi",
+        "satay",
+        "ayam"
+      ]
+    },
+    {
+      "name": "Món Trung Đông",
+      "keywords": [
+        "kebab",
+        "shawarma",
+        "doner",
+        "thổ nhĩ kỳ",
+        "hummus"
+      ]
+    },
+    {
       "name": "Món Hàn",
       "keywords": [
         "kimbap",
@@ -243,7 +310,7 @@
       ]
     },
     {
-      "name": "Dimsum - món Hoa",
+      "name": "Đồ Hoa",
       "keywords": [
         "há cảo",
         "xíu mại",
