@@ -10,6 +10,7 @@
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff7f2,#1a0f0c);--ink:light-dark(#2a120c,#fbe9e2);--red:#e2402a;--red2:light-dark(#b82c1a,#ff6a52);--gold:#f5b700;--card:light-dark(#ffffff,#2a1914);--line:light-dark(#f1d6cc,#45291f);--mute:light-dark(#7a5248,#c9a49a)}
 *{box-sizing:border-box;min-width:0}
+html{overflow-x:hidden}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
 h1,h2{line-height:1.08;text-wrap:balance;margin:0}
 button,input,select{font:inherit}
@@ -30,7 +31,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 .stage{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;padding:clamp(16px,3vw,36px) 0}
 @media(max-width:760px){.stage{grid-template-columns:minmax(0,1fr)}}
 .wheelbox{position:relative;width:min(100%,500px);aspect-ratio:1;margin:0 auto}
-.wheelbox canvas{position:absolute;inset:0;width:100%;height:100%;transition:transform 4.8s cubic-bezier(.12,.75,.12,1);filter:drop-shadow(0 14px 24px rgba(120,30,10,.25))}
+.spinwrap{position:absolute;inset:0;border-radius:50%;overflow:hidden;box-shadow:0 14px 24px rgba(120,30,10,.25)}
+.wheelbox canvas{position:absolute;inset:0;width:100%;height:100%;transition:transform 4.8s cubic-bezier(.12,.75,.12,1)}
 .pin{position:absolute;left:50%;top:-6px;transform:translateX(-50%);border:16px solid transparent;border-top:30px solid var(--ink);z-index:2}
 .hub{position:absolute;inset:41%;border-radius:50%;background:var(--card);border:6px solid var(--gold);display:grid;place-items:center;font-weight:800;font-size:clamp(13px,2.4vw,18px);z-index:1;color:var(--red2)}
 .empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:18%;color:var(--mute);border-radius:50%;border:3px dashed var(--line)}
@@ -97,7 +99,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
   <section class="stage">
     <div class="wheelbox" id="wbox">
       <div class="pin" aria-hidden="true"></div>
-      <canvas id="wheel" aria-label="Vòng quay các quán"></canvas>
+      <div class="spinwrap"><canvas id="wheel" aria-label="Vòng quay"></canvas></div>
       <div class="hub">Quay!</div>
       <div class="empty" id="empty">Đang tải…</div>
     </div>
