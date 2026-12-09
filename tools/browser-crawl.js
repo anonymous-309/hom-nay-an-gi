@@ -1,22 +1,19 @@
-// Script cào chạy NGAY TRONG trình duyệt, ở tab food.grab.com (IP Việt Nam, không bị chặn).
-// Cách dùng: mở https://food.grab.com/vn/vi/ , dán toàn bộ file này vào Console (hoặc để Claude chạy),
-// sửa CONFIG nếu cần. Tiến độ: window.__crawl. Xuất file: window.__crawlExport() -> tải về merchants.json
+// Script cào chạy NGAY TRONG trình duyệt, ở tab https://food.grab.com/vn/vi/ (IP Việt Nam, không bị chặn).
+// Cần window.__CRAWL_CONFIG = nội dung config.json trước khi chạy.
+// Tiến độ: window.__crawl  ·  Dừng: window.__crawl.stop = true  ·  Xuất: window.__crawlExport()
 (() => {
-  const CONFIG = window.__CRAWL_CONFIG || {};
-  const POINTS = CONFIG.points || [];
-  const DELAY = CONFIG.delayMs ?? 4000;
-  const LIST_DAYS = CONFIG.listRefreshDays ?? 7;
-  const DETAIL_DAYS = CONFIG.detailRefreshDays ?? 14;
+  if (window.__crawl && !['finished', 'stopped'].includes(window.__crawl.phase)) return 'already running';
+  const CFG = window.__CRAWL_CONFIG || {};
   const DAY = 86400000;
   const sleep = ms => new Promise(r => setTimeout(r, ms));
-  const st = window.__crawl = { phase: 'start', point: 0, done: 0, queue: 0, blocked: 0, log: [], stop: false };
-  const log = m => { st.log.push(new Date().toLocaleTimeString('vi-VN') + ' ' + m); if (st.log.length > 200) st.log.shift(); };
+  const st = window.__crawl = { phase: 'start', point: 0, points: 0, done: 0, queue: 0, blocked: 0, log: [], stop: false };
+  const log = m => { st.log.push(new Date().toLocaleTimeString('vi-VN') + ' ' + m); if (st.log.length > 300) st.log.shift(); };
 
-  // ---- lưu trữ IndexedDB ----
+  // ---- lưu trữ IndexedDB (tắt tab vẫn giữ tiến độ) ----
   const idb = () => new Promise((res, rej) => { const r = indexedDB.open('hnag', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
   const load = async () => { const d = await idb(); return new Promise(res => { const g = d.transaction('kv').objectStore('kv').get('db'); g.onsuccess = () => res(g.result || null); g.onerror = () => res(null); }); };
   const save = async db => { const d = await idb(); return new Promise(res => { const t = d.transaction('kv', 'readwrite'); t.objectStore('kv').put(db, 'db'); t.oncomplete = res; t.onerror = res; }); };
-
+  window.__crawlLoad = load;
   window.__crawlExport = async (name = 'merchants.json') => {
     const db = await load();
     const a = document.createElement('a');
@@ -24,109 +21,95 @@
     a.download = name; document.body.appendChild(a); a.click(); a.remove();
     return Object.keys(db?.merchants || {}).length;
   };
-  window.__crawlImport = async obj => { await save(obj); return Object.keys(obj.merchants || {}).length; };
 
-  const setLoc = pt => {
-    const loc = { latitude: pt.lat, longitude: pt.lng, address: pt.name, countryCode: 'VN', isAccurate: true, addressDetail: '', noteToDriver: '', city: 'Ho Chi Minh City', cityID: 2, displayAddress: pt.name };
-    const v = encodeURIComponent(JSON.stringify(loc));
-    document.cookie = 'location=' + v + '; path=/';
-    document.cookie = 'location=' + v + '; path=/; domain=.grab.com';
-    document.cookie = 'location=' + v + '; path=/; domain=food.grab.com';
-  };
-  const DRINK = /^(Trà Sữa|Trà|Cà Phê|Nước Ép|Sinh Tố|Đồ Uống|Cà Phê - Trà - Sinh Tố - Nước Ép|Trà Xanh Matcha|Sữa Chua|Bánh Ngọt|Kem|Chè|Tráng miệng|Bạc Xỉu|Trà Chanh)$/i;
-  const isDrinkOnly = c => { const t = (c || '').split(/,\s*/).filter(Boolean); return t.length > 0 && t.every(x => DRINK.test(x.trim())); };
-
-  async function listAt(pt) {
-    setLoc(pt);
-    const f = document.createElement('iframe');
-    f.style.cssText = 'position:fixed;left:-3000px;top:0;width:1200px;height:900px';
-    f.src = '/vn/vi/restaurants?_=' + Date.now();
-    document.body.appendChild(f);
-    await new Promise(r => { f.onload = r; setTimeout(r, 30000); });
-    await sleep(4000);
-    const w = f.contentWindow, d = f.contentDocument;
-    let last = 0, stable = 0;
-    for (let i = 0; i < 45 && stable < 3 && !st.stop; i++) {
-      w.scrollTo(0, d.body.scrollHeight - 1200); await sleep(500);
-      w.scrollTo(0, d.body.scrollHeight); await sleep(2500);
-      const n = d.querySelectorAll('a[href*="/restaurant/"]').length;
-      stable = n === last ? stable + 1 : 0; last = n;
-    }
-    const seen = new Map();
-    for (const a of d.querySelectorAll('a[href*="/restaurant/"]')) {
-      const url = a.href.split('?')[0], id = url.split('/').pop();
-      const lines = a.innerText.split('\n').map(s => s.trim()).filter(s => s && s !== 'Promo');
-      if (!lines.length) continue;
-      let km = null; const cu = [];
-      for (const s of lines.slice(1)) {
-        if (/^\d(\.\d)?$/.test(s)) continue;
-        if (/km|phút/.test(s)) { const m = s.match(/([\d,]+) km/); if (m) km = +m[1].replace(',', '.'); continue; }
-        cu.push(s);
-      }
-      const prev = seen.get(id);
-      if (!prev || prev.n < lines.length) seen.set(id, { id, url, name: lines[0], cuisine: cu.join(', '), km, n: lines.length, title: d.title });
-    }
-    f.remove();
-    return [...seen.values()];
+  // ---- lưới điểm từ các khu vực ----
+  const step = (CFG.gridStepKm ?? 1) / 111;
+  const POINTS = [];
+  for (const a of CFG.areas || []) {
+    const lngStep = step / Math.cos((a.latMin + a.latMax) / 2 * Math.PI / 180);
+    for (let lat = a.latMin; lat <= a.latMax + 1e-9; lat += step)
+      for (let lng = a.lngMin; lng <= a.lngMax + 1e-9; lng += lngStep)
+        POINTS.push({ area: a.area, lat: +lat.toFixed(5), lng: +lng.toFixed(5) });
   }
+  st.points = POINTS.length;
 
+  const HDR = { 'content-type': 'application/json', 'x-country-code': 'VN', 'x-gfc-country': 'VN', 'accept-language': 'vi' };
   const to24 = s => { const m = s.trim().match(/^(\d{1,2}):(\d{2})\s*(am|pm)?$/i); if (!m) return null; let h = +m[1]; const ap = (m[3] || '').toLowerCase(); if (ap === 'pm' && h < 12) h += 12; if (ap === 'am' && h === 12) h = 0; return String(h).padStart(2, '0') + ':' + m[2]; };
-  const conv = v => { if (!v || /closed/i.test(v)) return ''; return v.split(/[,;]/).map(seg => { const [a, b] = seg.split('-'); const x = to24(a || ''), y = to24(b || ''); return x && y ? x + '-' + y : null; }).filter(Boolean).join(' '); };
+  const conv = v => { if (!v || /closed/i.test(v)) return ''; return v.split(/[,;]|\s(?=\d{1,2}:\d{2}\s*-)/).map(seg => { const [a, b] = seg.split('-'); const x = to24(a || ''), y = to24(b || ''); return x && y ? x + '-' + y : null; }).filter(Boolean).join(' '); };
   const clean = s => String(s || '').normalize('NFC').replace(/[^\p{L}\p{M}\p{N}\s\-()\/&,.+'%]/gu, '').replace(/\s+/g, ' ').trim();
-  const SKIP_CAT = /topping|món thêm|thêm|add[- ]?on|đồ uống|nước|drink|giải khát|beverage|trà|cà phê|coffee|tea|gia vị|sauce/i;
-  const DRINK_ITEM = /^(nước|trà|cà phê|sinh tố|ép |coca|pepsi|sprite|7up|bia|soda)/i;
   const DAYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
-  const wardOf = s => { const m = String(s || '').match(/(?:^|,\s*)(?:P\.|Phường|Ph\.)\s*([^,]+)/i); return m ? clean(m[1]) : ''; };
+  const DRINK = /^(Trà Sữa|Trà|Cà Phê|Nước Ép|Sinh Tố|Đồ Uống|Cà Phê - Trà - Sinh Tố - Nước Ép|Coffee - Tea - Juice|Trà Xanh Matcha|Sữa Chua|Bánh Ngọt|Kem|Chè|Tráng miệng|Bạc Xỉu|Trà Chanh|Milk Tea|Coffee|Tea|Juice|Dessert|Bakery)$/i;
+  const isDrinkOnly = t => t.length > 0 && t.every(x => DRINK.test(x.trim()));
+
+  async function call(fn) {
+    for (let tries = 0; tries < 40 && !st.stop; tries++) {
+      let status = 0, body = null;
+      try { const r = await fn(); status = r.status; body = r.ok ? await r.json() : null; } catch { status = 0; }
+      if (status === 429 || status === 0 || status === 403) { st.blocked++; log(`Bị giới hạn (${status}), nghỉ 45 giây`); await sleep(45000); continue; }
+      return body;
+    }
+    return null;
+  }
 
   (async () => {
     const db = (await load()) || { listRefreshedAt: null, merchants: {} };
-    // 1) danh sách
-    const needList = !db.listRefreshedAt || !Object.keys(db.merchants).length || Date.now() - Date.parse(db.listRefreshedAt) > LIST_DAYS * DAY || CONFIG.forceList;
+
+    // 1) DANH SÁCH: gọi API tìm kiếm ở từng điểm lưới (mỗi điểm tối đa 250 quán gần nhất)
+    const needList = CFG.forceList || !db.listRefreshedAt || !Object.keys(db.merchants).length || Date.now() - Date.parse(db.listRefreshedAt) > (CFG.listRefreshDays ?? 7) * DAY;
     if (needList) {
       st.phase = 'list';
       const runStart = new Date().toISOString();
-      for (const [pi, pt] of POINTS.entries()) {
-        if (st.stop) break;
-        st.point = pi + 1;
-        try {
-          const cards = await listAt(pt);
-          log(`Điểm ${pi + 1}/${POINTS.length} ${pt.area} - ${pt.name}: ${cards.length} quán`);
-          for (const c of cards) {
-            const m = db.merchants[c.id] ??= { id: c.id };
-            m.url = c.url; m.lastSeen = runStart; if (!m.name) m.name = c.name;
-            if (isDrinkOnly(c.cuisine)) m.drinkOnly = true; else delete m.drinkOnly;
-            if (m.km == null || (c.km != null && c.km < m.km) || m.pointIdx == null) { m.km = c.km; m.pointIdx = pi; m.area = pt.area; }
+      const startAt = db.listProgress?.runStart && Date.now() - Date.parse(db.listProgress.runStart) < 2 * DAY ? db.listProgress.next : 0;
+      const rs = startAt ? db.listProgress.runStart : runStart;
+      for (let pi = startAt; pi < POINTS.length && !st.stop; pi++) {
+        const pt = POINTS[pi]; st.point = pi + 1;
+        let got = 0;
+        for (let off = 0; off < 260 && !st.stop; off += 32) {
+          const j = await call(() => fetch('https://portal.grab.com/foodweb/guest/v2/search', { method: 'POST', credentials: 'include', headers: HDR,
+            body: JSON.stringify({ latlng: `${pt.lat},${pt.lng}`, keyword: '', offset: off, pageSize: 32, countryCode: 'VN' }) }));
+          const list = j?.searchResult?.searchMerchants || [];
+          for (const s of list) {
+            const b = s.merchantBrief || {};
+            const m = db.merchants[s.id] ??= { id: s.id };
+            const cu = (b.cuisine || []).map(clean);
+            m.name = clean(s.address?.name || b.displayInfo?.primaryText || m.name);
+            m.cuisine = cu.join(', ');
+            m.rating = b.rating ? Math.round(b.rating * 10) / 10 : (m.rating ?? null);
+            m.votes = b.vote_count ?? m.votes ?? null;
+            if (b.openHours) m.week = Object.fromEntries(DAYS.map(d => [d, conv(b.openHours[d])]));
+            m.lastSeen = rs;
+            if (isDrinkOnly(cu)) m.drinkOnly = true; else delete m.drinkOnly;
+            const km = b.distanceInKm;
+            if (km != null && (m.km == null || km < m.km || m.lastSeen !== rs)) { m.km = Math.round(km * 100) / 100; m.area = pt.area; m.lat = pt.lat; m.lng = pt.lng; }
+            got++;
           }
-          await save(db);
-        } catch (e) { log('Lỗi danh sách ' + pt.name + ': ' + e.message); }
+          if (list.length < 32) break;
+          await sleep(CFG.searchDelayMs ?? 1500);
+        }
+        db.listProgress = { runStart: rs, next: pi + 1 };
+        log(`Điểm ${pi + 1}/${POINTS.length} (${pt.area}): ${got} quán · tổng ${Object.keys(db.merchants).length}`);
+        await save(db);
       }
-      if (!st.stop && Object.values(db.merchants).some(m => m.lastSeen === runStart)) db.listRefreshedAt = runStart;
+      if (!st.stop) { db.listRefreshedAt = rs; delete db.listProgress; }
       await save(db);
     }
-    // 2) chi tiết
+
+    // 2) CHI TIẾT: menu + địa chỉ/phường của từng quán (chậm, 4 giây/quán)
     st.phase = 'detail';
+    const SKIP_CAT = /topping|món thêm|thêm|add[- ]?on|đồ uống|nước|drink|giải khát|beverage|trà|cà phê|coffee|tea|gia vị|sauce/i;
+    const DRINK_ITEM = /^(nước|trà|cà phê|sinh tố|ép |coca|pepsi|sprite|7up|bia|soda)/i;
+    const wardOf = s => { const m = String(s || '').match(/(?:^|,\s*)(?:P\.|Phường|Ph\.)\s*([^,]+)/i); return m ? clean(m[1]) : ''; };
     const queue = Object.values(db.merchants)
-      .filter(m => !m.drinkOnly && (!m.fetchedAt || Date.now() - Date.parse(m.fetchedAt) > DETAIL_DAYS * DAY))
-      .sort((a, b) => (a.fetchedAt ? Date.parse(a.fetchedAt) : 0) - (b.fetchedAt ? Date.parse(b.fetchedAt) : 0));
+      .filter(m => !m.drinkOnly && (!m.fetchedAt || Date.now() - Date.parse(m.fetchedAt) > (CFG.detailRefreshDays ?? 14) * DAY))
+      .sort((a, b) => (a.fetchedAt ? Date.parse(a.fetchedAt) : 0) - (b.fetchedAt ? Date.parse(b.fetchedAt) : 0) || (b.votes || 0) - (a.votes || 0));
     st.queue = queue.length;
-    log(`Tổng ${Object.keys(db.merchants).length} quán, cần đọc chi tiết ${queue.length}`);
-    let blockedInRow = 0;
-    for (let i = 0; i < queue.length && !st.stop;) {
-      const m = queue[i], pt = POINTS[m.pointIdx ?? 0] || POINTS[0];
-      let status = 0, body = null;
-      try {
-        const r = await fetch(`https://portal.grab.com/foodweb/guest/v2/merchants/${m.id}?latlng=${pt.lat},${pt.lng}`, { credentials: 'include', headers: { 'x-country-code': 'VN', 'x-gfc-country': 'VN', 'accept-language': 'vi' } });
-        status = r.status; body = r.ok ? await r.json() : null;
-      } catch { status = 0; }
-      if (status === 429 || status === 0 || status === 403) {
-        blockedInRow++; st.blocked++;
-        if (blockedInRow >= 40) { log('Bị chặn quá lâu, dừng.'); break; }
-        await sleep(45000); continue;
-      }
-      blockedInRow = 0;
-      const mc = body?.merchant;
+    log(`Tổng ${Object.keys(db.merchants).length} quán, cần đọc menu ${queue.length} quán`);
+    for (const m of queue) {
+      if (st.stop) break;
+      const j = await call(() => fetch(`https://portal.grab.com/foodweb/guest/v2/merchants/${m.id}?latlng=${m.lat ?? 10.7725},${m.lng ?? 106.698}`, { credentials: 'include', headers: HDR }));
+      const mc = j?.merchant;
       if (mc) {
-        const oh = mc.openingHours || {}, dishes = [];
+        const dishes = [];
         for (const cat of mc.menu?.categories || []) {
           if (SKIP_CAT.test(cat.name || '')) continue;
           for (const it of cat.items || []) {
@@ -135,20 +118,27 @@
             dishes.push({ n, p });
           }
         }
+        const oh = mc.openingHours || {};
         Object.assign(m, {
-          name: clean(mc.name || m.name), cuisine: clean(mc.cuisine || '').replace(/,(?=\S)/g, ', '),
-          rating: mc.rating ? Math.round(mc.rating * 10) / 10 : null, votes: mc.voteCount ?? null,
-          address: clean(mc.address?.combined_address || ''), ward: wardOf(mc.address?.street || mc.address?.combined_address),
-          week: Object.fromEntries(DAYS.map(d => [d, conv(oh[d])])), dishes: dishes.slice(0, 25), fetchedAt: new Date().toISOString(),
+          name: clean(mc.name || m.name),
+          cuisine: clean(mc.cuisine || m.cuisine || '').replace(/,(?=\S)/g, ', '),
+          rating: mc.rating ? Math.round(mc.rating * 10) / 10 : m.rating,
+          votes: mc.voteCount ?? m.votes,
+          address: clean(mc.address?.combined_address || ''),
+          ward: wardOf(mc.address?.street || mc.address?.combined_address),
+          week: Object.fromEntries(DAYS.map(d => [d, conv(oh[d])])),
+          dishes: dishes.slice(0, 25),
+          url: 'https://food.grab.com/vn/vi/restaurant/' + encodeURIComponent((mc.name || 'quan').toLowerCase().replace(/\s+/g, '-')) + '-delivery/' + m.id,
+          fetchedAt: new Date().toISOString(),
         });
-      } else { m.fetchedAt = new Date().toISOString(); m.missing = (m.missing || 0) + 1; }
-      i++; st.done++;
-      if (st.done % 20 === 0) await save(db);
-      await sleep(DELAY);
+      } else if (!st.stop) { m.fetchedAt = new Date().toISOString(); m.missing = (m.missing || 0) + 1; }
+      st.done++;
+      if (st.done % 20 === 0) { await save(db); log(`Đã đọc menu ${st.done}/${queue.length}`); }
+      await sleep(CFG.delayMs ?? 4000);
     }
     await save(db);
     st.phase = st.stop ? 'stopped' : 'finished';
-    log(`Xong: đọc ${st.done} quán.`);
+    log(`Xong lượt: đọc menu ${st.done} quán.`);
   })();
   return 'started';
 })();
