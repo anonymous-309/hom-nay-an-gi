@@ -26,7 +26,8 @@ Trang danh sách của Grab chỉ có tên, loại món, điểm, khoảng cách
 
 | File | Dùng để |
 |---|---|
-| `docs/index.html` | Trang vòng quay, 2 chế độ: **quay chọn quán** hoặc **quay chọn món** (rồi gợi ý quán bán món đó). Lọc theo danh sách, nhóm, loại món, điểm, giờ mở cửa |
+| `docs/index.html` | Trang vòng quay, 3 chế độ: **quay chọn quán**, **quay chọn món** (rồi gợi ý quán bán món đó), **quay ý tưởng** (gợi ý một món cụ thể theo bữa, kiểu, cảm giác) |
+| `docs/data/ideas.json` | **Admin chỉnh** danh sách ~140 ý tưởng món cho chế độ Quay ý tưởng |
 | `docs/data/lists.json`, `docs/data/lists/*.json` | Các danh sách quán (do script tạo) |
 | `docs/manual.json` | **Admin chỉnh tay**, không bị script ghi đè |
 | `categories.json` | **Admin chỉnh** từ khoá phân loại món |
@@ -64,6 +65,10 @@ Sửa ngay trên GitHub (bấm bút chì), Commit xong khoảng 1 phút là tran
 - `hide`: id các quán muốn ẩn (id là đoạn cuối link Grab).
 - `restaurants`: dùng đúng id của quán Grab để **bổ sung/sửa** (giờ, món, nhãn…), hoặc id mới để **thêm quán**. `list` (không bắt buộc) chỉ định danh sách; bỏ trống thì áp cho mọi danh sách.
 - Giờ khác nhau theo ngày: `"week": {"mon": "10:00-21:00", "tue": "", ...}` thay cho `hours` (chuỗi rỗng là nghỉ).
+
+## Ý tưởng món: `docs/data/ideas.json`
+
+Mỗi món: `n` tên, `bua` (s sáng, t trưa, c chiều tối, k khuya), `kieu` (nuoc, kho, com, anvat, nhom, trangmieng, uong), `cam` (nong, mat, no, nhe, cay), `nhom` (tên nhóm trong `categories.json`, để gợi ý quán), `kw` (từ khoá tìm trong tên quán). Thêm món thì thêm một dòng, hoặc thêm vào `"ideas": [...]` trong `docs/manual.json`.
 
 ## Phân loại món: `categories.json`
 
