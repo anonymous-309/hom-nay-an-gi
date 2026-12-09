@@ -159,7 +159,7 @@ function ideaPool(){
 }
 function slices(){
   if(mode==='idea'){
-    if(!ideaSample){const p=ideaPool().slice();for(let i=p.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[p[i],p[j]]=[p[j],p[i]]}ideaSample=p.slice(0,24)}
+    if(!ideaSample||!ideaSample.length){const p=ideaPool().slice();for(let i=p.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[p[i],p[j]]=[p[j],p[i]]}ideaSample=p.slice(0,24)}
     return ideaSample.map(x=>({label:x.n,idea:x}));
   }
   const quans=pool.filter(r=>!excluded.has(r.id));
@@ -178,7 +178,7 @@ function draw(){
   $('empty').style.display=list.length?'none':'grid';
   $('spin').disabled=spinning||!list.length;
   $('count').textContent=!list.length?'':mode==='idea'?(()=>{const n=ideaPool().length;return n>list.length?`${list.length} món ngẫu nhiên trong ${n} ý tưởng hợp bộ lọc`:`${n} ý tưởng trong vòng quay`})():list.length.toLocaleString('vi-VN')+(mode==='mon'?' món trong vòng quay':' quán trong vòng quay');
-  if(!list.length){if(all.length)$('empty').textContent='Không có quán nào khớp bộ lọc. Thử nới bộ lọc.';return}
+  if(!list.length){if(mode==='idea')$('empty').textContent=ideas.length?'Không có món nào khớp bộ lọc. Thử chọn "Bữa nào cũng được" hoặc "Sao cũng được".':'Đang tải ý tưởng…';else if(all.length)$('empty').textContent='Không có quán nào khớp bộ lọc. Thử nới bộ lọc.';return}
   const R=W/2,step=Math.PI*2/list.length,label=list.length<=40;
   list.forEach((r,i)=>{ // r = một lát
     const a0=-Math.PI/2+i*step,col=COLORS[i%COLORS.length];
@@ -346,7 +346,7 @@ async function loadList(slug){
 }
 (async()=>{
   const [idx,man,idt]=await Promise.all([get('data/lists.json'),get('manual.json'),get('data/ideas.json')]);
-  ideas=((idt&&idt.ideas)||[]).concat((man&&man.ideas)||[]);
+  ideas=((idt&&idt.ideas)||[]).concat((man&&man.ideas)||[]);ideaSample=null;
   const si=store.get('hnag-idea',{});if(si.b!=null)$('iBua').value=si.b;if(si.k)$('iKieu').value=si.k;if(si.c!=null)$('iCam').value=si.c;
   manual=man;lists=(idx&&idx.lists)||[];
   $('fList').innerHTML=lists.map(l=>`<option value="${esc(l.slug)}">${esc(l.name)} (${l.count})</option>`).join('')||'<option value="">Chưa có danh sách</option>';
