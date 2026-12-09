@@ -1,42 +1,380 @@
 {
   "_ghi_chu": "Phân loại món theo từ khoá, xét theo THỨ TỰ từ trên xuống: món khớp nhóm nào trước thì thuộc nhóm đó. Nhóm cụ thể đặt trên, nhóm chung chung (Cơm, Bún, Mì…) đặt dưới. Từ khoá viết thường, có dấu.",
   "categories": [
-    { "name": "Món chay", "keywords": ["chay", "vegan", "thuần chay"] },
-    { "name": "Cơm tấm", "keywords": ["cơm tấm", "sườn bì chả"] },
-    { "name": "Bún bò Huế", "keywords": ["bún bò huế", "bún bò giò", "bún bò tái", "bún bò nạm", "bún bò sườn", "bún bò đặc biệt", "bún bò chả"] },
-    { "name": "Bún bò Nam Bộ", "keywords": ["bún bò nam bộ", "bún bò xào"] },
-    { "name": "Bún chả", "keywords": ["bún chả"] },
-    { "name": "Bún đậu", "keywords": ["bún đậu"] },
-    { "name": "Bún thịt nướng", "keywords": ["bún thịt nướng", "bún nem nướng", "bún chả giò"] },
-    { "name": "Bún riêu - bún mắm", "keywords": ["bún riêu", "bún mắm", "bún cá", "bún mọc", "bún măng", "bún thái", "bún ốc"] },
-    { "name": "Phở", "keywords": ["phở"] },
-    { "name": "Mì Quảng", "keywords": ["mì quảng", "cao lầu"] },
-    { "name": "Hủ tiếu - mì Hoa", "keywords": ["hủ tiếu", "hủ tíu", "mì vịt", "mì hoành thánh", "mì xá xíu", "sủi cảo", "hoành thánh", "mì sủi cảo"] },
-    { "name": "Bánh canh", "keywords": ["bánh canh"] },
-    { "name": "Cháo", "keywords": ["cháo"] },
-    { "name": "Bánh mì", "keywords": ["bánh mì", "banh mi"] },
-    { "name": "Bánh cuốn - bánh ướt", "keywords": ["bánh cuốn", "bánh ướt"] },
-    { "name": "Xôi", "keywords": ["xôi"] },
-    { "name": "Cơm gà", "keywords": ["cơm gà"] },
-    { "name": "Gà rán", "keywords": ["gà rán", "gà chiên", "gà giòn", "cánh gà", "fried chicken", "chicken wings", "gà xốt"] },
-    { "name": "Pizza", "keywords": ["pizza"] },
-    { "name": "Burger", "keywords": ["burger"] },
-    { "name": "Mì Ý", "keywords": ["mì ý", "spaghetti", "pasta", "lasagna", "fettuccine", "carbonara", "nui"] },
-    { "name": "Món Nhật", "keywords": ["sushi", "sashimi", "ramen", "udon", "katsu", "bento", "teriyaki", "maki", "tempura", "donburi", "karaage", "takoyaki", "soba"] },
-    { "name": "Món Hàn", "keywords": ["kimbap", "gimbap", "tokbokki", "tteok", "bibimbap", "mì cay", "kim chi", "kimchi", "gà hàn", "japchae"] },
-    { "name": "Món Thái", "keywords": ["tom yum", "tomyum", "pad thai", "thái"] },
-    { "name": "Dimsum - món Hoa", "keywords": ["há cảo", "xíu mại", "dimsum", "dim sum", "vịt quay", "xá xíu", "bánh bao", "heo quay"] },
-    { "name": "Lẩu", "keywords": ["lẩu"] },
-    { "name": "Hải sản - ốc", "keywords": ["ốc ", "ốc", "hải sản", "tôm hùm", "cua", "ghẹ", "nghêu", "sò ", "mực"] },
-    { "name": "Nướng - BBQ", "keywords": ["nướng", "bbq", "xiên"] },
-    { "name": "Salad - healthy", "keywords": ["salad", "eat clean", "healthy", "poke", "ức gà"] },
-    { "name": "Ăn vặt", "keywords": ["bánh tráng", "ăn vặt", "khoai tây chiên", "xúc xích", "bột chiên", "chân gà", "bánh xèo", "bánh khọt", "gỏi cuốn", "bò bía"] },
-    { "name": "Món bò", "keywords": ["bò", "beef", "bít tết", "steak"] },
-    { "name": "Món gà", "keywords": ["gà", "chicken", "vịt"] },
-    { "name": "Món heo", "keywords": ["heo", "sườn", "ba rọi", "ba chỉ", "thịt kho"] },
-    { "name": "Cơm", "keywords": ["cơm", "canh ", "kho tộ", "rau muống"] },
-    { "name": "Bún - miến", "keywords": ["bún", "miến"] },
-    { "name": "Mì", "keywords": ["mì"] },
-    { "name": "Tráng miệng", "keywords": ["chè", "kem ", "bánh flan", "sữa chua", "cake", "bánh ngọt", "tiramisu"] }
+    {
+      "name": "Món chay",
+      "keywords": [
+        "chay",
+        "vegan",
+        "thuần chay"
+      ]
+    },
+    {
+      "name": "Cơm tấm",
+      "keywords": [
+        "cơm tấm",
+        "sườn bì chả"
+      ]
+    },
+    {
+      "name": "Bún bò Huế",
+      "keywords": [
+        "bún bò huế",
+        "bún bò giò",
+        "bún bò tái",
+        "bún bò nạm",
+        "bún bò sườn",
+        "bún bò đặc biệt",
+        "bún bò chả"
+      ]
+    },
+    {
+      "name": "Bún bò Nam Bộ",
+      "keywords": [
+        "bún bò nam bộ",
+        "bún bò xào"
+      ]
+    },
+    {
+      "name": "Bún chả",
+      "keywords": [
+        "bún chả"
+      ]
+    },
+    {
+      "name": "Bún đậu",
+      "keywords": [
+        "bún đậu"
+      ]
+    },
+    {
+      "name": "Bún thịt nướng",
+      "keywords": [
+        "bún thịt nướng",
+        "bún nem nướng",
+        "bún chả giò"
+      ]
+    },
+    {
+      "name": "Bún riêu - bún mắm",
+      "keywords": [
+        "bún riêu",
+        "bún mắm",
+        "bún cá",
+        "bún mọc",
+        "bún măng",
+        "bún thái",
+        "bún ốc"
+      ]
+    },
+    {
+      "name": "Phở",
+      "keywords": [
+        "phở"
+      ]
+    },
+    {
+      "name": "Mì Quảng",
+      "keywords": [
+        "mì quảng",
+        "cao lầu"
+      ]
+    },
+    {
+      "name": "Hủ tiếu - mì Hoa",
+      "keywords": [
+        "hủ tiếu",
+        "hủ tíu",
+        "mì vịt",
+        "mì hoành thánh",
+        "mì xá xíu",
+        "sủi cảo",
+        "hoành thánh",
+        "mì sủi cảo"
+      ]
+    },
+    {
+      "name": "Bánh canh",
+      "keywords": [
+        "bánh canh"
+      ]
+    },
+    {
+      "name": "Cháo",
+      "keywords": [
+        "cháo"
+      ]
+    },
+    {
+      "name": "Bánh mì",
+      "keywords": [
+        "bánh mì",
+        "banh mi"
+      ]
+    },
+    {
+      "name": "Bánh cuốn - bánh ướt",
+      "keywords": [
+        "bánh cuốn",
+        "bánh ướt"
+      ]
+    },
+    {
+      "name": "Xôi",
+      "keywords": [
+        "xôi"
+      ]
+    },
+    {
+      "name": "Cơm gà",
+      "keywords": [
+        "cơm gà"
+      ]
+    },
+    {
+      "name": "Gà rán",
+      "keywords": [
+        "gà rán",
+        "gà chiên",
+        "gà giòn",
+        "cánh gà",
+        "fried chicken",
+        "chicken wings",
+        "gà xốt"
+      ]
+    },
+    {
+      "name": "Pizza",
+      "keywords": [
+        "pizza"
+      ]
+    },
+    {
+      "name": "Burger",
+      "keywords": [
+        "burger"
+      ]
+    },
+    {
+      "name": "Mì Ý",
+      "keywords": [
+        "mì ý",
+        "spaghetti",
+        "pasta",
+        "lasagna",
+        "fettuccine",
+        "carbonara",
+        "nui"
+      ]
+    },
+    {
+      "name": "Món Nhật",
+      "keywords": [
+        "sushi",
+        "sashimi",
+        "ramen",
+        "udon",
+        "katsu",
+        "bento",
+        "teriyaki",
+        "maki",
+        "tempura",
+        "donburi",
+        "karaage",
+        "takoyaki",
+        "soba"
+      ]
+    },
+    {
+      "name": "Món Hàn",
+      "keywords": [
+        "kimbap",
+        "gimbap",
+        "tokbokki",
+        "tteok",
+        "bibimbap",
+        "mì cay",
+        "kim chi",
+        "kimchi",
+        "gà hàn",
+        "japchae"
+      ]
+    },
+    {
+      "name": "Món Thái",
+      "keywords": [
+        "tom yum",
+        "tomyum",
+        "pad thai",
+        "thái"
+      ]
+    },
+    {
+      "name": "Dimsum - món Hoa",
+      "keywords": [
+        "há cảo",
+        "xíu mại",
+        "dimsum",
+        "dim sum",
+        "vịt quay",
+        "xá xíu",
+        "bánh bao",
+        "heo quay"
+      ]
+    },
+    {
+      "name": "Lẩu",
+      "keywords": [
+        "lẩu"
+      ]
+    },
+    {
+      "name": "Hải sản - ốc",
+      "keywords": [
+        "ốc ",
+        "ốc",
+        "hải sản",
+        "tôm hùm",
+        "cua",
+        "ghẹ",
+        "nghêu",
+        "sò ",
+        "mực"
+      ]
+    },
+    {
+      "name": "Nướng - BBQ",
+      "keywords": [
+        "nướng",
+        "bbq",
+        "xiên"
+      ]
+    },
+    {
+      "name": "Salad - healthy",
+      "keywords": [
+        "salad",
+        "eat clean",
+        "healthy",
+        "poke",
+        "ức gà"
+      ]
+    },
+    {
+      "name": "Ăn vặt",
+      "keywords": [
+        "bánh tráng",
+        "ăn vặt",
+        "khoai tây chiên",
+        "xúc xích",
+        "bột chiên",
+        "chân gà",
+        "bánh xèo",
+        "bánh khọt",
+        "gỏi cuốn",
+        "bò bía"
+      ]
+    },
+    {
+      "name": "Món bò",
+      "keywords": [
+        "bò",
+        "beef",
+        "bít tết",
+        "steak"
+      ]
+    },
+    {
+      "name": "Món gà",
+      "keywords": [
+        "gà",
+        "chicken",
+        "vịt"
+      ]
+    },
+    {
+      "name": "Món heo",
+      "keywords": [
+        "heo",
+        "sườn",
+        "ba rọi",
+        "ba chỉ",
+        "thịt kho"
+      ]
+    },
+    {
+      "name": "Cơm",
+      "keywords": [
+        "cơm",
+        "canh ",
+        "kho tộ",
+        "rau muống"
+      ]
+    },
+    {
+      "name": "Bún - miến",
+      "keywords": [
+        "bún",
+        "miến"
+      ]
+    },
+    {
+      "name": "Mì",
+      "keywords": [
+        "mì"
+      ]
+    },
+    {
+      "name": "Tráng miệng",
+      "keywords": [
+        "chè",
+        "kem ",
+        "kem,",
+        "bánh flan",
+        "flan",
+        "sữa chua",
+        "yogurt",
+        "yaourt",
+        "cake",
+        "bánh ngọt",
+        "tiramisu",
+        "crepe",
+        "bingsu",
+        "tráng miệng",
+        "dessert",
+        "bánh plan",
+        "tào phớ",
+        "đậu hũ nước đường",
+        "rau câu"
+      ]
+    },
+    {
+      "name": "Đồ uống",
+      "keywords": [
+        "trà sữa",
+        "milk tea",
+        "cà phê",
+        "coffee",
+        "cafe",
+        "café",
+        "nước ép",
+        "sinh tố",
+        "smoothie",
+        "juice",
+        "matcha",
+        "nước mía",
+        "nước dừa",
+        "bạc xỉu",
+        "soda",
+        "đồ uống",
+        "trà chanh",
+        "trà ",
+        "trà,",
+        "tea",
+        "beverage",
+        "sữa hạt",
+        "kombucha"
+      ]
+    }
   ]
 }

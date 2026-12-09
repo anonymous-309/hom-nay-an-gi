@@ -18,7 +18,7 @@ Grab chặn máy chủ nước ngoài và giới hạn tốc độ gọi, nên m
    Ví dụ: `python3 tools/import_grab_page.py grab.mhtml chanh-hung "Chánh Hưng"`
 5. Commit + push. Danh sách mới hiện trong ô **Danh sách quán** trên trang.
 
-Script sẽ: đổi loại món tiếng Anh sang tiếng Việt, bỏ quán chỉ bán nước/tráng miệng, gắn nhãn món theo `categories.json`.
+Script sẽ: đổi loại món tiếng Anh sang tiếng Việt, gắn nhãn món theo `categories.json`, và chia quán thành 3 nhóm **Món ăn / Đồ uống / Tráng miệng** (quán có món ăn thì vào nhóm Món ăn; quán chỉ có nước hoặc chè, kem, bánh ngọt thì vào Đồ uống hoặc Tráng miệng).
 
 Trang danh sách của Grab chỉ có tên, loại món, điểm, khoảng cách. **Giờ mở cửa, số đánh giá, menu, phường** thì không có, nên quán nhập theo cách này coi như "chưa rõ giờ", và vòng quay chỉ chọn quán (món xem trên Grab). Muốn bổ sung cho quán nào thì dùng `docs/manual.json`.
 
@@ -26,7 +26,7 @@ Trang danh sách của Grab chỉ có tên, loại món, điểm, khoảng cách
 
 | File | Dùng để |
 |---|---|
-| `docs/index.html` | Trang vòng quay: chọn danh sách, lọc theo loại món, điểm, giờ mở cửa |
+| `docs/index.html` | Trang vòng quay: chọn danh sách, nhóm (món ăn / đồ uống / tráng miệng), loại món, điểm, giờ mở cửa |
 | `docs/data/lists.json`, `docs/data/lists/*.json` | Các danh sách quán (do script tạo) |
 | `docs/manual.json` | **Admin chỉnh tay**, không bị script ghi đè |
 | `categories.json` | **Admin chỉnh** từ khoá phân loại món |

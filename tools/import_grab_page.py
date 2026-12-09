@@ -39,10 +39,8 @@ EN_VI = {
     'beverage': 'Đồ Uống', 'ice cream': 'Kem', 'bread': 'Bánh Mì', 'chicken dish': 'Món Gà', 'burger': 'Burger',
     'vegetarian': 'Món Chay', 'thai': 'Món Thái', 'western food': 'Món Âu', 'bakery': 'Bánh Ngọt',
 }
-# quán mà mọi loại món đều thuộc nhóm này thì coi là quán nước/tráng miệng, bỏ khỏi vòng quay ăn tối
-DRINK = {s.lower() for s in ['Trà Sữa', 'Trà', 'Cà Phê', 'Nước Ép', 'Sinh Tố', 'Đồ Uống', 'Cà Phê - Trà - Nước Ép',
-         'Cà Phê - Trà - Sinh Tố - Nước Ép', 'Trà Xanh Matcha', 'Matcha', 'Sữa Chua', 'Bánh Ngọt', 'Kem', 'Chè', 'Chè Thái',
-         'Tráng Miệng', 'Tráng miệng', 'Trái Cây', 'Nước Mía', 'Nước Dừa', 'Bánh Crepe', 'Bạc Xỉu']}
+# Nhóm quán: 'an' (món ăn), 'uong' (đồ uống), 'trangmieng' (tráng miệng)
+DRINK_TAG, DESSERT_TAG = 'Đồ uống', 'Tráng miệng'
 
 
 def nfc(s): return unicodedata.normalize('NFC', s)
@@ -91,8 +89,11 @@ def classifier():
         t = ' ' + nfc(text.lower()) + ' '
         hit = [name for name, kws in cats if any(k in t for k in kws)]
         generic = {'Cơm', 'Bún - miến', 'Mì', 'Món bò', 'Món gà', 'Món heo'}
-        spec = [h for h in hit if h not in generic]
-        return (spec[:3] + [h for h in hit if h in generic][:1]) if spec else hit[:2]
+        extra = [h for h in hit if h in (DRINK_TAG, DESSERT_TAG)]
+        food = [h for h in hit if h not in extra]
+        spec = [h for h in food if h not in generic]
+        food = (spec[:3] + [h for h in food if h in generic][:1]) if spec else food[:2]
+        return food + extra
     return tags_for
 
 
@@ -101,11 +102,13 @@ def main():
     path, slug, name = sys.argv[1], sys.argv[2], sys.argv[3]
     cards = parse_cards(read_html(path))
     tags_for = classifier()
-    keep, drinks = [], 0
+    keep, kinds = [], {'an': 0, 'uong': 0, 'trangmieng': 0}
     for r in cards:
-        cu = [x.strip().lower() for x in r['c'].split(',') if x.strip()]
-        if cu and all(x in DRINK for x in cu): drinks += 1; continue
-        r['t'] = tags_for(r['n'] + ' ' + r['c'])
+        t = tags_for(r['n'] + ' ' + r['c'])
+        food = [x for x in t if x not in (DRINK_TAG, DESSERT_TAG)]
+        r['k'] = 'an' if food else ('uong' if DRINK_TAG in t else ('trangmieng' if DESSERT_TAG in t else 'an'))
+        r['t'] = t
+        kinds[r['k']] += 1
         keep.append({k: v for k, v in r.items() if v not in (None, '', [])})
     keep.sort(key=lambda r: r.get('km') or 99)
     out_dir = ROOT / 'docs' / 'data' / 'lists'
@@ -116,7 +119,7 @@ def main():
     idx = json.loads(idx_path.read_text()) if idx_path.exists() else {'lists': []}
     idx['lists'] = [l for l in idx['lists'] if l['slug'] != slug] + [{'slug': slug, 'name': name, 'count': len(keep), 'updated': now}]
     idx_path.write_text(json.dumps(idx, ensure_ascii=False, indent=1))
-    print(f'"{name}": {len(cards)} quán trong trang, bỏ {drinks} quán chỉ bán nước/tráng miệng, giữ {len(keep)} quán')
+    print(f'"{name}": {len(keep)} quán — món ăn {kinds["an"]}, đồ uống {kinds["uong"]}, tráng miệng {kinds["trangmieng"]}')
 
 
 if __name__ == '__main__':
