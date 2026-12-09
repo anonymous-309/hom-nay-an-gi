@@ -11,21 +11,20 @@ Trang web: https://anonymous-309.github.io/hom-nay-an-gi/
 | `docs/index.html` | Trang vòng quay: lọc theo khu vực, phường, loại món, điểm, số đánh giá, giờ mở cửa |
 | `docs/manual.json` | **Admin chỉnh tay**, không bao giờ bị máy ghi đè |
 | `categories.json` | **Admin chỉnh** từ khoá phân loại món (Cơm tấm, Bún chả, Món bò…) |
-| `config.json` | Các điểm cào theo khu vực, thời gian chạy, tốc độ |
-| `crawl.mjs` | Script cào Grab (chạy trình duyệt ảo) |
+| `config.json` | Các điểm cào theo khu vực, tốc độ |
+| `tools/browser-crawl.js` | Script cào chạy trong trình duyệt |
 | `build.mjs` | Phân loại món + xuất dữ liệu gọn cho trang |
 | `data/merchants.json` | Dữ liệu thô đã cào (máy tự cập nhật, đừng sửa tay) |
 | `docs/data/` | Dữ liệu cho trang (máy tự tạo, đừng sửa tay) |
 
-## Máy tự chạy thế nào
+## Cập nhật dữ liệu thế nào
 
-Workflow **Cào quán Grab** chạy 02:13 sáng mỗi ngày (hoặc bấm tay trong tab Actions):
+Grab chặn máy chủ nước ngoài (GitHub Actions bị trả 403), nên việc cào chạy **trong trình duyệt trên máy có IP Việt Nam**:
 
-1. Mỗi 7 ngày đọc lại danh sách quán ở từng điểm trong `config.json`.
-2. Đọc chi tiết từng quán: điểm, số đánh giá, địa chỉ/phường, giờ mở cửa từng ngày, menu. Grab chặn nếu đọc nhanh nên mỗi quán cách nhau 4 giây; mỗi lượt chạy tối đa ~5 tiếng rồi dừng, hôm sau làm tiếp. Quán đã đọc sẽ được đọc lại sau 14 ngày.
-3. Phân loại món theo `categories.json`, gắn nhãn cho quán, xuất ra `docs/data/`.
-
-Lần đầu có thể mất vài đêm mới cào hết các quận.
+1. Mở `https://food.grab.com/vn/vi/` trong trình duyệt.
+2. Chạy `tools/browser-crawl.js` trong tab đó (Claude làm hộ, hoặc dán vào Console), kèm `window.__CRAWL_CONFIG` = nội dung `config.json`.
+3. Script đọc danh sách quán ở từng điểm, rồi đọc chi tiết từng quán (điểm, số đánh giá, phường, giờ mở cửa từng ngày, menu), cách nhau 4 giây để không bị chặn. Tiến độ lưu trong trình duyệt (IndexedDB), tắt tab vẫn chạy tiếp được lần sau.
+4. `window.__crawlExport()` tải về `merchants.json` → chép vào `data/merchants.json` → chạy `node build.mjs` → commit + push. Trang tự cập nhật.
 
 ## Admin chỉnh tay: `docs/manual.json`
 
