@@ -17,6 +17,13 @@
       ]
     },
     {
+      "name": "Bò kho",
+      "keywords": [
+        "bò kho",
+        "beef stew"
+      ]
+    },
+    {
       "name": "Bún bò Huế",
       "keywords": [
         "bún bò huế",
@@ -376,5 +383,9 @@
         "kombucha"
       ]
     }
-  ]
+  ],
+  "khongPhaiAnVat": [
+    "Bò kho"
+  ],
+  "_ghi_chu_khongPhaiAnVat": "Quán có món thuộc các nhóm trong khongPhaiAnVat thì KHÔNG gắn nhãn Ăn vặt (kể cả khi Grab ghi quán là ăn vặt). Thêm tên nhóm vào đây nếu thấy bị xếp nhầm."
 }

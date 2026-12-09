@@ -83,11 +83,13 @@ def parse_cards(page):
 
 
 def classifier():
-    cats = json.loads((ROOT / 'categories.json').read_text())['categories']
-    cats = [(c['name'], [nfc(k.lower()) for k in c['keywords']]) for c in cats]
+    cfg = json.loads((ROOT / 'categories.json').read_text())
+    cats = [(c['name'], [nfc(k.lower()) for k in c['keywords']]) for c in cfg['categories']]
+    not_snack = set(cfg.get('khongPhaiAnVat', []))
     def tags_for(text):
         t = ' ' + nfc(text.lower()) + ' '
         hit = [name for name, kws in cats if any(k in t for k in kws)]
+        if not_snack & set(hit): hit = [h for h in hit if h != 'Ăn vặt']
         generic = {'Cơm', 'Bún - miến', 'Mì', 'Món bò', 'Món gà', 'Món heo'}
         extra = [h for h in hit if h in (DRINK_TAG, DESSERT_TAG)]
         food = [h for h in hit if h not in extra]

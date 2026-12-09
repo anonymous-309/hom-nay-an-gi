@@ -67,4 +67,4 @@ Sửa ngay trên GitHub (bấm bút chì), Commit xong khoảng 1 phút là tran
 
 ## Phân loại món: `categories.json`
 
-Mỗi nhóm có danh sách từ khoá, xét từ trên xuống. Nhóm cụ thể (Bún bò Huế) để trên, nhóm chung (Món bò, Cơm, Bún) để dưới. Sửa xong chạy lại script nhập cho các danh sách để gắn nhãn lại.
+Mỗi nhóm có danh sách từ khoá, xét từ trên xuống. Nhóm cụ thể (Bún bò Huế) để trên, nhóm chung (Món bò, Cơm, Bún) để dưới. Danh sách `khongPhaiAnVat`: quán có món thuộc các nhóm này sẽ không bị gắn nhãn **Ăn vặt** (kể cả khi Grab ghi là ăn vặt), ví dụ `"Bò kho"`. Sửa xong chạy lại script nhập cho các danh sách để gắn nhãn lại.
