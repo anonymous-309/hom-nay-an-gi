@@ -11,7 +11,7 @@ Grab chặn máy chủ nước ngoài và giới hạn tốc độ gọi, nên m
 1. Mở https://food.grab.com/vn/vi/ trên máy tính, nhập địa chỉ muốn lấy.
 2. Kéo xuống cuối danh sách quán cho tới khi không tải thêm (Grab hiện tối đa khoảng 250 quán gần nhất).
 3. Bấm **Ctrl+S**, chọn kiểu **Webpage, Single File (.mhtml)**, lưu lại.
-4. Chạy:
+4. Chạy (file .mhtml, hoặc file .json dạng `[[id, slug, tên, loại món, điểm, km], ...]` lấy từ trang Grab, xem `tools/raw/`):
    ```
    python3 tools/import_grab_page.py <file.mhtml> <ten-ngan> "<Tên danh sách>"
    ```

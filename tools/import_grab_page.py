@@ -82,6 +82,17 @@ def parse_cards(page):
     return out
 
 
+def cards_from_json(path):
+    """Danh sách quán dạng JSON: mỗi dòng [id, slug, tên, loại món, điểm, km] (lấy từ trang Grab trong trình duyệt)."""
+    from urllib.parse import quote
+    out = []
+    for rid, slug, name, cuisine, rating, km in json.loads(Path(path).read_text()):
+        tags = [EN_VI.get(x.strip().lower(), x.strip()) for x in (cuisine or '').split(',') if x.strip()]
+        out.append({'id': rid, 'n': nfc(name), 'u': f'https://food.grab.com/vn/vi/restaurant/{quote(slug)}-delivery/{rid}',
+                    'c': ', '.join(dict.fromkeys(tags)), 'r': rating, 'km': km})
+    return out
+
+
 GENERIC = {'Cơm', 'Bún - miến', 'Mì', 'Món bò', 'Món gà', 'Món heo'}
 
 
@@ -125,7 +136,7 @@ def classifier():
 def main():
     if len(sys.argv) < 4: raise SystemExit(__doc__)
     path, slug, name = sys.argv[1], sys.argv[2], sys.argv[3]
-    cards = parse_cards(read_html(path))
+    cards = cards_from_json(path) if path.lower().endswith('.json') else parse_cards(read_html(path))
     tags_for = classifier()
     keep, kinds = [], {'an': 0, 'uong': 0, 'trangmieng': 0}
     for r in cards:
