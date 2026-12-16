@@ -3288,6 +3288,385 @@
 "kw": [
 "kombucha"
 ]
+},
+{
+"n": "Bánh canh cá lóc",
+"mega": "an",
+"vung": "vn",
+"loai": "Bánh canh",
+"bua": "stc",
+"nhom": "Bánh canh",
+"kw": [
+"bánh canh"
+]
+},
+{
+"n": "Bánh đa cá rô",
+"mega": "an",
+"vung": "vn",
+"loai": "Bún",
+"bua": "tc",
+"nhom": "Bún - miến",
+"kw": [
+"bánh đa"
+]
+},
+{
+"n": "Bánh tráng cuốn thịt heo Trảng Bàng",
+"mega": "an",
+"vung": "vn",
+"loai": "Bánh cuốn - bánh xèo",
+"bua": "tc",
+"nhom": "Gỏi cuốn - bò bía",
+"kw": [
+"bánh tráng cuốn",
+"trảng bàng"
+]
+},
+{
+"n": "Bò tơ Củ Chi",
+"mega": "an",
+"vung": "vn",
+"loai": "Món nhậu - gỏi",
+"bua": "ck",
+"nhom": "Món bò",
+"kw": [
+"bò tơ"
+]
+},
+{
+"n": "Bún quậy Phú Quốc",
+"mega": "an",
+"vung": "vn",
+"loai": "Bún",
+"bua": "stc",
+"nhom": "Bún - miến",
+"kw": [
+"bún quậy"
+]
+},
+{
+"n": "Bún sườn dọc mùng",
+"mega": "an",
+"vung": "vn",
+"loai": "Bún",
+"bua": "stc",
+"nhom": "Bún - miến",
+"kw": [
+"dọc mùng",
+"bún sườn"
+]
+},
+{
+"n": "Cá Tứ Xuyên",
+"mega": "an",
+"vung": "vn",
+"loai": "Đồ Hoa",
+"bua": "tc",
+"nhom": "Đồ Hoa",
+"kw": [
+"tứ xuyên"
+]
+},
+{
+"n": "Đậu hũ Tứ Xuyên (Mapo)",
+"mega": "an",
+"vung": "vn",
+"loai": "Đồ Hoa",
+"bua": "tc",
+"nhom": "Đồ Hoa",
+"kw": [
+"tứ xuyên",
+"mapo"
+]
+},
+{
+"n": "Chả cá Lã Vọng",
+"mega": "an",
+"vung": "vn",
+"loai": "Bún",
+"bua": "tc",
+"nhom": "Bún - miến",
+"kw": [
+"chả cá lã vọng",
+"lã vọng"
+]
+},
+{
+"n": "Chả lụi",
+"mega": "an",
+"vung": "vn",
+"loai": "Món nhậu - gỏi",
+"bua": "tck",
+"nhom": "Nướng - BBQ",
+"kw": [
+"chả lụi",
+"nem lụi"
+],
+"xe": true
+},
+{
+"n": "Nem lụi Huế",
+"mega": "an",
+"vung": "vn",
+"loai": "Món nhậu - gỏi",
+"bua": "tc",
+"nhom": "Nướng - BBQ",
+"kw": [
+"nem lụi"
+]
+},
+{
+"n": "Nem nướng Nha Trang",
+"mega": "an",
+"vung": "vn",
+"loai": "Món nhậu - gỏi",
+"bua": "tc",
+"nhom": "Bún thịt nướng",
+"kw": [
+"nem nướng"
+]
+},
+{
+"n": "Gà nướng bó xôi",
+"mega": "an",
+"vung": "vn",
+"loai": "Lẩu - nướng - hải sản",
+"bua": "c",
+"nhom": "Món gà",
+"kw": [
+"bó xôi"
+]
+},
+{
+"n": "Gà tần thuốc bắc",
+"mega": "an",
+"vung": "vn",
+"loai": "Đồ Hoa",
+"bua": "tck",
+"nhom": "Món gà",
+"kw": [
+"gà tần",
+"gà ác"
+]
+},
+{
+"n": "Hủ tiếu mực",
+"mega": "an",
+"vung": "vn",
+"loai": "Mì - hủ tiếu",
+"bua": "stc",
+"nhom": "Hủ tiếu - mì Hoa",
+"kw": [
+"hủ tiếu mực",
+"hủ tíu mực"
+]
+},
+{
+"n": "Lẩu cá măng chua",
+"mega": "an",
+"vung": "vn",
+"loai": "Lẩu - nướng - hải sản",
+"bua": "ck",
+"nhom": "Lẩu",
+"kw": [
+"lẩu cá",
+"măng chua"
+]
+},
+{
+"n": "Lẩu cua đồng",
+"mega": "an",
+"vung": "vn",
+"loai": "Lẩu - nướng - hải sản",
+"bua": "ck",
+"nhom": "Lẩu",
+"kw": [
+"cua đồng"
+]
+},
+{
+"n": "Lẩu Haidilao (lẩu Trung Hoa)",
+"mega": "an",
+"vung": "vn",
+"loai": "Đồ Hoa",
+"bua": "ck",
+"nhom": "Lẩu",
+"kw": [
+"haidilao",
+"lẩu tứ xuyên",
+"mala"
+]
+},
+{
+"n": "Ngan cháy tỏi",
+"mega": "an",
+"vung": "vn",
+"loai": "Món nhậu - gỏi",
+"bua": "tc",
+"nhom": "Món gà",
+"kw": [
+"ngan"
+]
+},
+{
+"n": "Nui xào bò",
+"mega": "an",
+"vung": "vn",
+"loai": "Mì - hủ tiếu",
+"bua": "tck",
+"nhom": "Món bò",
+"kw": [
+"nui xào"
+]
+},
+{
+"n": "Phở khô Gia Lai",
+"mega": "an",
+"vung": "vn",
+"loai": "Phở",
+"bua": "stc",
+"nhom": "Phở",
+"kw": [
+"phở khô",
+"phở hai tô"
+]
+},
+{
+"n": "Vịt nướng lá mắc mật",
+"mega": "an",
+"vung": "vn",
+"loai": "Lẩu - nướng - hải sản",
+"bua": "c",
+"nhom": "Nướng - BBQ",
+"kw": [
+"mắc mật",
+"vịt nướng"
+]
+},
+{
+"n": "Vịt quay Quảng Đông",
+"mega": "an",
+"vung": "vn",
+"loai": "Đồ Hoa",
+"bua": "tc",
+"nhom": "Đồ Hoa",
+"kw": [
+"vịt quay"
+]
+},
+{
+"n": "Tôm hùm",
+"mega": "an",
+"vung": "vn",
+"loai": "Lẩu - nướng - hải sản",
+"bua": "c",
+"nhom": "Hải sản - ốc",
+"kw": [
+"tôm hùm"
+]
+},
+{
+"n": "Mì thuyền Thái",
+"mega": "an",
+"vung": "qt",
+"loai": "Thái",
+"bua": "tck",
+"nhom": "Món Thái",
+"kw": [
+"mì thuyền",
+"boat noodle"
+]
+},
+{
+"n": "Cơm bò chảo gang (Pepper Lunch)",
+"mega": "an",
+"vung": "qt",
+"loai": "Nhật",
+"bua": "tc",
+"nhom": "Món Nhật",
+"kw": [
+"pepper lunch",
+"chảo gang"
+]
+},
+{
+"n": "Gà rán Đài Loan, trà sữa",
+"mega": "an",
+"vung": "vn",
+"loai": "Đồ Hoa",
+"bua": "tck",
+"nhom": "Gà rán",
+"kw": [
+"đài loan"
+],
+"xe": true
+},
+{
+"n": "Xúc xích, chân giò Đức",
+"mega": "an",
+"vung": "qt",
+"loai": "Âu - Mỹ",
+"bua": "tc",
+"nhom": "Món Âu",
+"kw": [
+"german",
+"schnitzel",
+"xúc xích đức"
+]
+},
+{
+"n": "Gyros, salad Hy Lạp",
+"mega": "an",
+"vung": "qt",
+"loai": "Trung Đông",
+"bua": "tc",
+"nhom": "Món Trung Đông",
+"kw": [
+"hy lạp",
+"greek",
+"gyros"
+]
+},
+{
+"n": "Hummus, falafel Lebanon",
+"mega": "an",
+"vung": "qt",
+"loai": "Trung Đông",
+"bua": "tc",
+"nhom": "Món Trung Đông",
+"kw": [
+"lebanon",
+"hummus",
+"falafel"
+]
+},
+{
+"n": "Tagine, couscous Maroc",
+"mega": "an",
+"vung": "qt",
+"loai": "Trung Đông",
+"bua": "tc",
+"nhom": "Món Trung Đông",
+"kw": [
+"maroc",
+"morocco",
+"couscous"
+]
+},
+{
+"n": "Borscht, pelmeni Nga",
+"mega": "an",
+"vung": "qt",
+"loai": "Âu - Mỹ",
+"bua": "tc",
+"nhom": "Món Âu",
+"kw": [
+"russia",
+"borscht",
+"ukraine",
+"món nga"
+]
 }
 ]
 }
