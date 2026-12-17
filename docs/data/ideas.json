@@ -3667,6 +3667,31 @@
 "ukraine",
 "món nga"
 ]
+},
+{
+"n": "Cà ri cua",
+"mega": "an",
+"vung": "vn",
+"loai": "Lẩu - nướng - hải sản",
+"bua": "tc",
+"nhom": "Hải sản - ốc",
+"kw": [
+"cà ri cua",
+"cari cua"
+]
+},
+{
+"n": "Cà ri dê",
+"mega": "an",
+"vung": "vn",
+"loai": "Món nhậu - gỏi",
+"bua": "tc",
+"nhom": "Lẩu",
+"kw": [
+"cà ri dê",
+"cari dê",
+"dê"
+]
 }
 ]
 }
