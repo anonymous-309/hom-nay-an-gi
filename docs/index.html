@@ -30,17 +30,18 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 .tog input{width:22px;height:22px;accent-color:var(--red)}
 .stage{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;padding:clamp(16px,3vw,36px) 0}
 @media(max-width:760px){.stage{grid-template-columns:minmax(0,1fr)}}
-.reelwrap{position:relative;width:100%;margin:0 auto;padding:14px 0}
-.reel{position:relative;height:132px;overflow:hidden;border-radius:20px;background:#fbeee6;border:2px solid var(--line);box-shadow:0 14px 24px rgba(120,30,10,.18);-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
-.track{position:absolute;left:0;top:0;bottom:0;display:flex;align-items:center;gap:8px;will-change:transform}
-.track.go{transition:transform 5s cubic-bezier(.1,.7,.1,1)}
-.cell{flex:0 0 128px;height:104px;border-radius:14px;display:grid;place-items:center;text-align:center;padding:8px 10px;font-weight:700;font-size:15px;line-height:1.25;color:#fff;overflow:hidden;word-break:break-word}
-.cell.win{outline:4px solid var(--ink);outline-offset:-4px}
-.mark{position:absolute;left:50%;top:0;bottom:0;width:0;z-index:2;pointer-events:none}
-.mark:before,.mark:after{content:"";position:absolute;left:50%;transform:translateX(-50%);border:11px solid transparent}
-.mark:before{top:-2px;border-top:16px solid var(--ink)}
-.mark:after{bottom:-2px;border-bottom:16px solid var(--ink)}
-.empty{position:absolute;inset:14px 0;display:grid;place-items:center;text-align:center;padding:0 12%;color:var(--mute);border-radius:20px;border:3px dashed var(--line);background:var(--bg,transparent);z-index:3}
+.reelwrap{position:relative;width:min(100%,460px);margin:0 auto;padding:18px 34px;border-radius:28px;background:linear-gradient(180deg,#c9261a,#8f1710);border:5px solid var(--gold);box-shadow:0 16px 28px rgba(120,30,10,.28),inset 0 2px 0 rgba(255,255,255,.25)}
+.reel{position:relative;height:222px;overflow:hidden;border-radius:16px;background:#fffaf5;box-shadow:inset 0 0 0 3px #5c0f0a,inset 0 18px 22px -10px rgba(0,0,0,.35),inset 0 -18px 22px -10px rgba(0,0,0,.35)}
+.reel:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(255,250,245,.92),rgba(255,250,245,0) 30%,rgba(255,250,245,0) 70%,rgba(255,250,245,.92))}
+.track{position:absolute;left:0;right:0;top:0;display:flex;flex-direction:column;gap:6px;padding:0 10px;will-change:transform}
+.track.anim{transition:transform 5s cubic-bezier(.12,.72,.1,1)}
+.cell{flex:0 0 66px;border-radius:12px;display:grid;place-items:center;text-align:center;padding:4px 14px;font-weight:800;font-size:18px;line-height:1.2;color:#fff;overflow:hidden;word-break:break-word}
+.cell.win{outline:4px solid var(--gold);outline-offset:-4px;box-shadow:0 0 0 3px #5c0f0a}
+.mark{position:absolute;left:6px;right:6px;top:50%;height:0;z-index:2;pointer-events:none}
+.mark:before,.mark:after{content:"";position:absolute;top:50%;transform:translateY(-50%);border:13px solid transparent}
+.mark:before{left:0;border-left:20px solid var(--gold)}
+.mark:after{right:0;border-right:20px solid var(--gold)}
+.empty{position:absolute;inset:18px 34px;display:grid;place-items:center;text-align:center;padding:0 12%;color:var(--mute);border-radius:20px;border:3px dashed var(--line);background:var(--bg,transparent);z-index:3}
 .panel{display:grid;gap:14px}
 #spin{background:var(--red);color:#fff;font-size:20px;padding:0 34px;min-height:56px;box-shadow:0 6px 0 var(--red2);justify-self:start}
 #spin:active{transform:translateY(3px);box-shadow:0 3px 0 var(--red2)}
@@ -155,7 +156,7 @@ function filtered(){
   return all.filter(r=>(!K||kindOf(r)===K)&&(!W||r.w===W)&&(mode==='mon'||!C||(r.t||[]).includes(C))&&(!R||(r.r||0)>=R)&&(!V||(r.v||0)>=V)&&(!O||openState(r)!==false));
 }
 
-const track=$('track'),CW=128,STEP=136;
+const track=$('track'),CW=66,STEP=72,reelH=()=>document.querySelector('.reel').clientHeight;
 // các lát của vòng quay: quán (chế độ quán) hoặc nhóm món (chế độ món)
 const SLOT_NAME={s:'ăn sáng',t:'ăn trưa',x:'ăn xế',c:'ăn tối',k:'ăn khuya'};
 function slot(){const h=new Date().getHours();return h>=5&&h<10?'s':h>=10&&h<14?'t':h>=14&&h<17?'x':h>=17&&h<22?'c':'k'}
@@ -198,21 +199,21 @@ function slices(){
   const spec=cats.filter(c=>!GENERIC.includes(c));if(spec.length>=2)cats=spec;
   return cats.sort((a,b)=>count[b]-count[a]).map(c=>({label:c,cat:c,n:count[c]}));
 }
-// dải quay ngang: mọi món/quán đều có trong dải, không giới hạn số lượng
+// máy quay dọc kiểu slot 777: mọi món/quán đều có trong dải, không giới hạn số lượng
 function cellHtml(x){const col=COLORS[x.ci%COLORS.length];return `<div class="cell" style="background:${col};color:${col==='#f5b700'?'#2a120c':'#fff'}">${esc(x.label)}</div>`}
 function placeReel(k,anim,jit=0){
-  const W=$('wbox').clientWidth;reelX=W/2-(k*STEP+CW/2)+jit;
-  track.classList.toggle('go',!!anim);track.style.transform=`translateX(${reelX}px)`;
+  const W=reelH();reelX=W/2-(k*STEP+CW/2)+jit;
+  track.classList.toggle('anim',!!anim);track.style.transform=`translateY(${reelX}px)`;
 }
 function shuffled(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function draw(){
   const list=slices().map((x,i)=>({...x,ci:i}));
   $('empty').style.display=list.length?'none':'grid';
   $('spin').disabled=spinning||!list.length;
-  $('count').textContent=!list.length?'':list.length.toLocaleString('vi-VN')+(mode==='idea'?' ý tưởng trong dải quay':mode==='mon'?' món trong dải quay':' quán trong dải quay');
+  $('count').textContent=!list.length?'':list.length.toLocaleString('vi-VN')+(mode==='idea'?' ý tưởng trong máy quay':mode==='mon'?' món trong máy quay':' quán trong máy quay');
   if(spinning)return;
   if(!list.length){track.innerHTML='';if(mode==='idea')$('empty').textContent=ideas.length?'Không có món nào khớp bộ lọc. Thử chọn loại khác.':'Đang tải ý tưởng…';else if(all.length)$('empty').textContent='Không có quán nào khớp bộ lọc. Thử nới bộ lọc.';return}
-  const vis=Math.ceil($('wbox').clientWidth/STEP)+2;let seq=shuffled(list);while(seq.length<vis*2)seq=seq.concat(shuffled(list));
+  const vis=Math.ceil(reelH()/STEP)+2;let seq=shuffled(list);while(seq.length<vis*2)seq=seq.concat(shuffled(list));
   reelSeq=seq.slice(0,Math.max(vis*2,Math.min(seq.length,40)));reelK=Math.floor(reelSeq.length/2);
   track.innerHTML=reelSeq.map(cellHtml).join('');placeReel(reelK,false);
 }
@@ -280,7 +281,7 @@ function spin(){
   spinning=true;$('spin').disabled=true;
   const i=Math.floor(Math.random()*list.length);   // chọn đều trong TẤT CẢ món/quán
   // giữ nguyên đoạn đang hiện, nối thêm một dải ngẫu nhiên rồi tới ô trúng
-  const W=$('wbox').clientWidth,half=Math.ceil(W/STEP/2)+1,oldJ=reelX-(W/2-(reelK*STEP+CW/2));
+  const W=reelH(),half=Math.ceil(W/STEP/2)+1,oldJ=reelX-(W/2-(reelK*STEP+CW/2));
   const keep=reelSeq.slice(Math.max(0,reelK-half),reelK+half+1),k0=Math.min(half,reelK);
   const fill=[];while(fill.length<45)fill.push(list[Math.floor(Math.random()*list.length)]);
   const tail=[];for(let t=0;t<half+2;t++)tail.push(list[Math.floor(Math.random()*list.length)]);
@@ -288,7 +289,7 @@ function spin(){
   track.innerHTML=reelSeq.map(cellHtml).join('');
   placeReel(k0,false,oldJ);void track.offsetWidth;
   const reduceM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  placeReel(reelK,!reduceM,(Math.random()-.5)*CW*.7);
+  placeReel(reelK,!reduceM,(Math.random()-.5)*CW*.4);
   const reduce=reduceM;
   setTimeout(async()=>{
     spinning=false;$('spin').disabled=false;const x=list[i];track.children[reelK]&&track.children[reelK].classList.add('win');
