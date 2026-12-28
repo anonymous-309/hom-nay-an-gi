@@ -298,7 +298,7 @@ function spin(){
     R.seq=keep.concat(fill,[list[idx[c]]],tail);const win=keep.length+fill.length;
     t.innerHTML=R.seq.map(cellHtml).join('');
     placeReel(c,k0,0,oldJ);void t.offsetWidth;
-    placeReel(c,win,durs[c],(Math.random()-.5)*CW*.3);
+    placeReel(c,win,durs[c],0);
     setTimeout(()=>t.children[win]&&t.children[win].classList.add('win'),durs[c]+60);
   });
   picks=[...new Set(idx)].map(i=>list[i]);
